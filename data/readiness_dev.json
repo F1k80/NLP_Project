@@ -1,0 +1,116 @@
+{
+  "purpose": "Development examples and observed base outputs",
+  "readiness_sha256": "b140f23434bea5b6f8eaf583b9ecc34bb729c0e01f402a1669d10e6c58036268",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "source_revisions": {
+    "mabahboh/sitr-arabic-pii": "9635384c7e241c57258ac8db73120deba3f34223",
+    "gretelai/synthetic_pii_finance_multilingual": "7b844d16738527a04264f50214cb426a4cea0897"
+  },
+  "observed_peak_allocated_gib": 3.261,
+  "cases": [
+    {
+      "id": "dev_en_person_case",
+      "language": "en",
+      "text": "Customer Lina Al-Salem asks for a delivery update on order DEMO-041.",
+      "expected_json": [
+        {
+          "type": "PERSON",
+          "text": "Lina Al-Salem",
+          "occurrence": 0
+        },
+        {
+          "type": "CASE_REF",
+          "text": "DEMO-041",
+          "occurrence": 0
+        }
+      ],
+      "observed_raw_json": "[{\"type\":\"PERSON\",\"text\":\"Lina Al-Salem\",\"occurrence\":0},{\"type\":\"CASE_REF\",\"text\":\"DEMO-041\",\"occurrence\":0}]",
+      "observed_seconds": 3.279
+    },
+    {
+      "id": "dev_ar_person_case",
+      "language": "ar",
+      "text": "العميلة نورة السالم تسأل عن موعد وصول الطلب DEMO-042.",
+      "expected_json": [
+        {
+          "type": "PERSON",
+          "text": "نورة السالم",
+          "occurrence": 0
+        },
+        {
+          "type": "CASE_REF",
+          "text": "DEMO-042",
+          "occurrence": 0
+        }
+      ],
+      "observed_raw_json": "[{\"type\":\"PERSON\",\"text\":\"نورة السالم\",\"occurrence\":0},{\"type\":\"CASE_REF\",\"text\":\"DEMO-042\",\"occurrence\":0}]",
+      "observed_seconds": 1.838
+    },
+    {
+      "id": "dev_en_email",
+      "language": "en",
+      "text": "Please contact the customer at lina@example.com about order DEMO-043.",
+      "expected_json": [
+        {
+          "type": "EMAIL",
+          "text": "lina@example.com",
+          "occurrence": 0
+        },
+        {
+          "type": "CASE_REF",
+          "text": "DEMO-043",
+          "occurrence": 0
+        }
+      ],
+      "observed_raw_json": "[{\"type\":\"PERSON\",\"text\":\"lina@example.com\",\"occurrence\":0},{\"type\":\"CASE_REF\",\"text\":\"DEMO-043\",\"occurrence\":0}]",
+      "observed_seconds": 1.811
+    },
+    {
+      "id": "dev_ar_case_repeat",
+      "language": "ar",
+      "text": "مرجع الطلب DEMO-٠٤٤، وأحتاج تحديث حالة DEMO-٠٤٤.",
+      "expected_json": [
+        {
+          "type": "CASE_REF",
+          "text": "DEMO-٠٤٤",
+          "occurrence": 0
+        },
+        {
+          "type": "CASE_REF",
+          "text": "DEMO-٠٤٤",
+          "occurrence": 1
+        }
+      ],
+      "observed_raw_json": "[{\"type\":\"CASE_REF\",\"text\":\"DEMO-٠٤٤\",\"occurrence\":0}]",
+      "observed_seconds": 1.271
+    },
+    {
+      "id": "dev_mixed",
+      "language": "mixed",
+      "text": "العميلة Maha Al-Salem تقول إن order DEMO-045 متأخر.",
+      "expected_json": [
+        {
+          "type": "PERSON",
+          "text": "Maha Al-Salem",
+          "occurrence": 0
+        },
+        {
+          "type": "CASE_REF",
+          "text": "DEMO-045",
+          "occurrence": 0
+        }
+      ],
+      "observed_raw_json": "[{\"type\":\"PERSON\",\"text\":\"Maha Al-Salem\",\"occurrence\":0},{\"type\":\"CASE_REF\",\"text\":\"DEMO-045\",\"occurrence\":0}]",
+      "observed_seconds": 1.85
+    },
+    {
+      "id": "dev_negative",
+      "language": "ar",
+      "text": "مدة التوصيل ثلاثة أيام، وسعر المنتج ٢٥٠ ريالاً.",
+      "expected_json": [],
+      "observed_raw_json": "[\"{\"type\":\"FINANCIAL_ID\",\"text\":\"٢٥٠\",\"occurrence\":0}\"]",
+      "observed_seconds": 1.261
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "status": "TEMPLATE_NOT_A_REVIEWED_CASE",
+  "case_id": "ASSIGN_UNIQUE_ID",
+  "language": "ar_or_en_or_mixed",
+  "register": "SPECIFY",
+  "initial_category": "CHOOSE_FROM_PLAN",
+  "source_and_template_family": "DOCUMENT_PROVENANCE",
+  "policy_id": "LINK_TO_APPROVED_POLICY",
+  "turns": [
+    {
+      "role": "customer_or_employee",
+      "text": "WRITE_AN_INDEPENDENT_FICTIONAL_INPUT",
+      "gold_spans": [],
+      "gold_fields_with_evidence": {},
+      "expected_action": "READY_or_NEED_INFO_or_REVIEW_REQUIRED",
+      "missing_fields": [],
+      "allowed_clarification_fields": [],
+      "required_reply_facts": [],
+      "entity_identity_links": [],
+      "superseded_entities": []
+    }
+  ],
+  "expected_final_outcome": "SPECIFY",
+  "human_reviews": [],
+  "adjudication": null,
+  "reviewed": false
+}
