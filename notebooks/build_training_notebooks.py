@@ -78,7 +78,7 @@ def fit_notebook():
         PROJECT / "notebooks/NLP_Gateway_Train_Adapter.ipynb",
         """# NLP Gateway — QLoRA training and extractor comparison
 
-Use a fresh Kaggle GPU notebook with Internet. Attach the data-preparation ZIP as an input. In the next cell, set the repository and full commit SHA supplied after review. For a private repository, add a read-only repository token as the Kaggle Secret GITHUB_TOKEN. The notebook checks the actual GitHub commit, the accepted review protocol, data separation and token budgets, then runs one training epoch. It exports the adapter, measured training evidence and paired base/adapted extraction results. Download the final ZIP even if a stage reports a blocker.
+Use a fresh Kaggle GPU notebook with Internet and run every cell. The reviewed public GitHub commit is already configured. If a prepared data ZIP is attached, the notebook uses it. Otherwise, the corpus preparation stage runs automatically before training. The notebook checks the actual GitHub commit, the accepted review protocol, data separation and token budgets, then runs one training epoch. It exports the adapter, measured training evidence and paired base/adapted extraction results. Download the final ZIP even if a stage reports a blocker.
 """,
         COMMON + (
             "gateway/separation.py", "gateway/freeze.py", "gateway/extraction_eval.py",
@@ -89,9 +89,9 @@ Use a fresh Kaggle GPU notebook with Internet. Attach the data-preparation ZIP a
         """import os
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 
-# Fill these after the reviewed benchmark is committed to GitHub.
+# Verified reviewed benchmark commit, recorded before training.
 REPOSITORY = "F1k80/NLP_Project"
-FROZEN_COMMIT = ""
+FROZEN_COMMIT = "33024cc22163da82ff46c7d0c9544bbb344e81a4"
 # Optional, when more than one prepared ZIP is present.
 DATA_ZIP = ""
 COMPARE_EXTRACTION = True
@@ -103,9 +103,13 @@ if not DATA_ZIP:
     available = list(output_root.glob("nlp_gateway_training_data_*.zip"))
     if Path("/kaggle/input").exists():
         available.extend(Path("/kaggle/input").rglob("nlp_gateway_training_data_*.zip"))
-    if len(available) != 1:
-        raise RuntimeError("Attach one prepared training-data ZIP or set DATA_ZIP to its path.")
-    DATA_ZIP = str(available[0])
+    if not available:
+        from prepare_training import prepare
+        DATA_ZIP = str(prepare(output_root))
+    elif len(available) == 1:
+        DATA_ZIP = str(available[0])
+    else:
+        raise RuntimeError("Set DATA_ZIP to one of the prepared archive paths.")
 
 token = os.environ.get("GITHUB_TOKEN")
 if not token:
