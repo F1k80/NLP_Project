@@ -1,0 +1,21 @@
+{
+  "status": "FROZEN_BEFORE_TRAINING",
+  "repository": "F1k80/NLP_Project",
+  "commit": "33024cc22163da82ff46c7d0c9544bbb344e81a4",
+  "commit_url": "https://github.com/F1k80/NLP_Project/commit/33024cc22163da82ff46c7d0c9544bbb344e81a4",
+  "github_committer_date": "2026-12-10T17:40:15Z",
+  "cases": 100,
+  "input_turns": 180,
+  "primary_review": "100 accepted; 11 corrections confirmed",
+  "second_review": "PENDING",
+  "public_review_evidence": "Anonymized",
+  "files_sha256": {
+    "benchmark/golden_draft.jsonl": "44736f1b6f237ce422cb66c0d5ac8f051d7fa8811185eef8de33f02dd6103281",
+    "benchmark/golden_test_plan.json": "772e5cdb4e4c0be7d1e8d4caeae1d0b30ae411ee3dd0d0439c0618cb1fdd1ac8",
+    "benchmark/fictional_policy.json": "babc6f359269b0616b126a03c42956ce3f155df91a75efe3b76ec841dfcab514",
+    "benchmark/review_log.tsv": "049757b46cfee19260def1c3eb3dc7e0a499d6a6a76f4197a1cf1ee79342d20d",
+    "benchmark/review_protocol.json": "56ee1b7dbc5e8df0410025fc7d1e78c67e75f1c190dfdabfefd69164b3a6168f",
+    "benchmark/review_revisions.json": "1a2e466b6b6ec410953d60ae97efee2d6e92ac7a0b29f5066b73f2fb4a9ace53",
+    "gateway/scoring.py": "fa0eea61aa4a574f3d86e95424561d1aaf3bb28db49bc92a282880a1dfb11aa0"
+  }
+}
