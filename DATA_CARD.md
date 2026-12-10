@@ -20,6 +20,6 @@ The team reviews a class-aware audit export of 100 prepared items. Automated exa
 
 ## Independent golden test
 
-The 100-case benchmark includes 180 messages. Fahad completed the primary review of all 100 cases and confirmed 11 applied corrections on 10 December. The second independent review is pending. The team chose to continue with one complete primary review and record later independent review separately; this is a deviation from the proposal's original two-review timing. The annotation commit and its GitHub date are verified before optimization. Normalized exact and near-duplicate checks remove conflicting training families without modifying the frozen test.
+The 100-case benchmark includes 180 messages. The primary team reviewer completed the primary review of all 100 cases and confirmed 11 applied corrections on 10 December. The second independent review is pending. The team chose to continue with one complete primary review and record later independent review separately; this is a deviation from the proposal's original two-review timing. The annotation commit and its GitHub date are verified before optimization. Normalized exact and near-duplicate checks remove conflicting training families without modifying the frozen test.
 
 The prepared data and development cases are used to select model settings. The golden labels are used for integrity verification and final evaluation.

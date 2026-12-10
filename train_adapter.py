@@ -157,10 +157,14 @@ def run_training(output_root, data_zip, repository, commit, github_token=None, r
             def on_log(self, args, state, control, logs=None, **kwargs):
                 import math
                 if logs and any(isinstance(logs.get(key), (float,int)) and not math.isfinite(logs[key])
-                                for key in ("loss", "eval_loss", "grad_norm")):
-                    raise RuntimeError("Non-finite training signal")
+                                for key in ("loss", "eval_loss")):
+                    raise RuntimeError("Non-finite loss")
+                # Mixed precision can skip an overflowing gradient update.
+                # Preserve the observation without converting it into a fake finite value.
+                safe_logs = {key: str(value) if isinstance(value, float) and not math.isfinite(value) else value
+                             for key, value in (logs or {}).items()}
                 with (folder / "training_log.jsonl").open("a", encoding="utf-8") as out:
-                    out.write(json.dumps({"step": state.global_step, **(logs or {})}) + "\n")
+                    out.write(json.dumps({"step": state.global_step, **safe_logs}) + "\n")
 
         arguments = TrainingArguments(
             output_dir=str(folder / "checkpoints"), num_train_epochs=1,

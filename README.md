@@ -26,7 +26,8 @@ to be measured.
 3. Check agreement and resolve revisions with `python benchmark/review_status.py`.
    Commit the accepted benchmark, reviewer log, policy and scoring rules to GitHub.
 4. Run `notebooks/NLP_Gateway_Train_Adapter.ipynb` on Kaggle GPU with the prepared
-   data ZIP and the accepted GitHub commit. The notebook verifies the remote
+   data ZIP when available. The verified commit is preconfigured and missing
+   training data can be prepared automatically. The notebook verifies the remote
    commit before optimization and exports the adapter and paired extraction scores.
 
 See DATA_CARD.md for dataset provenance and the labeling policy. The final data
@@ -113,7 +114,7 @@ checking separation from the training sources and confirming the token budget.
 
 The CLI walkthroughs, parser checks and observed-output replay ran in the
 development environment. The revised hybrid path and optimizer run await the reviewed benchmark and Kaggle training run. The Streamlit runtime test awaits local installation.
-Golden annotations await human review and freeze. The final report and
+The primary-reviewed benchmark and scoring rules are frozen at commit 33024cc22163da82ff46c7d0c9544bbb344e81a4. The second reviewer is still pending. The final report and
 recording depend on the marked submission guideline and measured results.
 
 The preflight uses the public [PEFT quantization guide](https://huggingface.co/docs/peft/developer_guides/quantization),
