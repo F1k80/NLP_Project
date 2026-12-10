@@ -1,0 +1,4 @@
+# Use the CUDA-enabled PyTorch build already present in Kaggle.
+-r requirements-model.txt
+datasets==4.3.0
+bitsandbytes==0.50.2

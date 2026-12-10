@@ -1,0 +1,3 @@
+# Core engineering demo uses the Python 3.10+ standard library only.
+# Model, training and Streamlit dependencies are not part of this milestone.
+# Add their verified exact pins after the GPU/local readiness runs.

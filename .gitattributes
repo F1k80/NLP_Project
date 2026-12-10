@@ -1,0 +1,5 @@
+# Preserve agreed benchmark bytes across Windows and Linux checkouts.
+benchmark/golden_draft.jsonl -text
+benchmark/golden_test_plan.json -text
+benchmark/fictional_policy.json -text
+benchmark/review_log.tsv -text
