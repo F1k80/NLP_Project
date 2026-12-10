@@ -1,122 +1,136 @@
 # Bilingual Customer Support Privacy Gateway
 
-Development checkpoint for the four-person NLP project. The local preview
-handles a fictional retailer's delivery delays, returns, and damaged items
-in Arabic and English. It accepts up to four messages per ticket.
+A research prototype for a fictional Saudi online retailer. The local gateway identifies sensitive information in Arabic, English and mixed-language customer tickets. It protects identifiers before an external model drafts a policy-based summary and reply, then restores approved values on the local machine. The application never contacts customers or performs refunds, returns or other transactions.
 
-## Current training checkpoint
+## Architecture and supported workflow
 
-The December 10 Kaggle run executed all seven preflight stages. The NF4 adapter at
-rank 8 had 8,716,288 trainable parameters, finite forward loss, and 2.426 GiB peak
-allocated GPU memory. The live hybrid detector returned four structurally valid
-predictions and two exact matches across six development examples. Both live
-thread walkthroughs entered manual review on the first message.
+```text
+Local ticket / employee edit
+          |
+Structured rules + local contextual PII extractor
+          |
+Exact-source validation + fixed local slot interpreter
+          |
+Per-ticket state, typed placeholders and readiness checks
+          |
+  NEED_INFO --> targeted local question (no external call)
+  REVIEW_REQUIRED --> locked manual review (no automatic draft)
+  READY --> validated protected history + active state + fixed policy
+          |
+Optional hosted Qwen drafting service (GroqCloud)
+          |
+Schema, active binding, residual identifier and token-allowlist checks
+          |
+Locally restored summary / suggested reply; employee review required
+```
 
-The next experiment uses the proposal's rank-16 configuration and 1,536-token
-sequence budget. The revised runtime includes structured JSON decoding,
-candidate-assisted extraction, offset-preserving digit matching and targeted
-reconciliation of role titles and ordinary prices. Its live quality remains
-to be measured.
+The local extractor is Qwen3-1.7B, within the course's 4B training limit. A rank-16 NF4 QLoRA adapter is used only for extraction; the slot interpreter disables the adapter. Placeholders are stable within a ticket, separate between tickets, and retired when a confirmed reference is corrected. The supported issues are delivery delays, return requests and damaged items. The maximum is four input turns and 512 cumulative Qwen input tokens.
 
-1. Run the self-contained `notebooks/NLP_Gateway_Day3_Data_Preparation.ipynb` with
-   Internet enabled. CPU is sufficient. Download the training-data ZIP.
-2. Review the golden test using the supplied Excel workbook or independent reviewer
-   JSON exports. Import the completed files with
-   `python benchmark/import_reviews.py reviewer_one.xlsx reviewer_two.xlsx`.
-3. Check agreement and resolve revisions with `python benchmark/review_status.py`.
-   Commit the accepted benchmark, reviewer log, policy and scoring rules to GitHub.
-4. Run `notebooks/NLP_Gateway_Train_Adapter.ipynb` on Kaggle GPU with the prepared
-   data ZIP when available. The verified commit is preconfigured and missing
-   training data can be prepared automatically. The notebook verifies the remote
-   commit before optimization and exports the adapter and paired extraction scores.
+Only a protected request may cross the optional drafting boundary. The request contains masked role-labelled history, confirmed placeholder tokens, retired-token identifiers, a fixed issue category, reply style and necessary fictional policy. Restored output, original mappings and evidence excerpts are never forwarded. Residual rule checks and output validation reduce risk; previously undetected sensitive data can still escape masking. Use **fictional data only**. This prototype does not establish anonymity, security certification or regulatory compliance.
 
-See DATA_CARD.md for dataset provenance and the labeling policy. The final data
-report will contain measured corpus sizes. The primary team reviewer checked all 100 cases, requested 11 corrections, and confirmed the applied changes on 10 December. The second review is pending. The committed primary-reviewed version will be used for the fixed pre-training evaluation.
+## Verified benchmark and current status
 
-## Replay the verified preview
+The 100-case benchmark (180 messages) was reviewed by one team member, with 11 requested corrections applied and confirmed. The second independent reviewer remains pending. The team elected to continue with the completed primary review; the original two-review-before-training plan therefore has a documented timing deviation.
 
-Use Python 3.10 or newer from the directory with this README.
+- [Fixed pre-training benchmark and scoring commit](https://github.com/F1k80/NLP_Project/commit/33024cc22163da82ff46c7d0c9544bbb344e81a4)
+- [Exact checksum and date receipt](verification/freeze_receipt.json)
+- [Dataset card](DATA_CARD.md)
+- [Independent review procedure](benchmark/README.md)
+
+The December 10 Kaggle preflight completed all seven stages. Its rank-8 NF4 model had 8,716,288 trainable parameters, finite forward loss and 2.426 GiB allocated GPU memory. The earlier live hybrid detector produced four valid and two exact predictions on six development examples, and both live thread walkthroughs entered review on the first message. The revised constrained detector, actual adapter training and live drafting quality must be measured, not inferred from fixture checks.
+
+The local engineering suite covers the protected drafting boundary, missing-information handling, multi-turn edits, baseline integration and scoring. The ten safety protocol cases have controlled response fixtures. Actual model and hosted-service results remain pending. See `verification/connector_checks.json`.
+
+## 1. Prepare and train on Kaggle
+
+1. Import `notebooks/NLP_Gateway_Train_Adapter.ipynb` into a fresh Kaggle notebook with GPU and Internet enabled.
+2. The pinned notebook checks the exact GitHub freeze before any optimizer step. It automatically prepares a corpus if the training-data ZIP is absent. A separate CPU preparation notebook is available in `notebooks/NLP_Gateway_Day3_Data_Preparation.ipynb`.
+3. Training exports a ZIP with measured corpus and separation reports, actual adapter, training log, frozen input bytes and the paired base/adapted extraction evaluation (A/B). Keep this result and the Kaggle checkpoint until submission.
+4. Review the generated data audit. Report human review coverage honestly; automatic structural checks do not constitute independent human checking.
+
+The distributed training notebook is the pinned pre-integration snapshot. Its A/B extraction prompt, configuration and evaluation rules are unchanged by the later drafting and workflow implementation.
+
+## 2. Verify the hosted integration, then evaluate
+
+The optional external service uses Groq's published free-plan quota and the pinned multilingual `qwen/qwen3.8-27b` drafting model. It is a separate hosted tool, not the locally trained model. Create your own free API key in [Groq Console](https://console.groq.com/keys). Do not paste it into source, notebooks, public files or chat.
+
+Import `notebooks/NLP_Gateway_System_Evaluation.ipynb` in a fresh GPU notebook. Make the completed training ZIP available as a private input. Add a Kaggle secret named `GROQ_API_KEY` and grant the notebook access. Run the default **smoke** stage before any full-system golden replay. The smoke uses development examples only and reports the real connector probe separately from the adapted hybrid.
+
+After reviewing and freezing the configuration, select `STAGE = "full"`. All four workflows use their own accumulated state, the same fixed base-model slot interpreter, policy, drafting service and restoration checks:
+
+| Condition | Detector |
+| --- | --- |
+| A | Well-prompted base extractor, current-turn task |
+| B | Adapted extractor, identical current-turn task |
+| C | Adapted hybrid gateway |
+| D | Base hybrid gateway |
+| E | Presidio with English spaCy and Arabic CAMeL NER plus structured domain rules |
+| F | Rules-only detector |
+
+Condition E uses a separate CPU package environment to protect the Qwen dependencies. Unsupported or unavailable recognizers are reported; another detector is never substituted and called E. An explicitly named gold-span oracle (O) is optional diagnostic work only.
+
+The full runner checkpoints whole cases and pauses on a free-tier budget or account/quota blocker. Resume from the prior ZIP using the **same** code, model revision, adapter, benchmark, and endpoint. Preallocated 100-case totals are not measured results. The comparison report reports actual completed denominators and error counts, typed span metrics, provisional structural thread results, privacy checks and latency. Live semantic draft utility requires two genuine blinded human reviews. Only their agreed/adjudicated flags are imported into the frozen scoring rules. Reviewers fill separate copies of `review_blinded.tsv` using yes/no for usefulness, invented facts and wrong restoration. Keep `review_key.json` separate until review is complete. No human comments or identifiers are required in published aggregate metrics.
+
+Use `python finalize_reviewed_scores.py --help` for importing the two independent reviews. The fixture mode is an offline engineering fallback and is not live-model evidence.
+
+## 3. Run the local demonstration (Windows)
+
+From the extracted project directory, use PowerShell. Install the appropriate official PyTorch CPU or CUDA build for the machine, then the remaining dependencies. A fresh Python 3.11 or 3.12 environment is recommended.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+# If running on CPU, use the official CPU wheel:
+.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+.\.venv\Scripts\python.exe -m pip install -r requirements-model.txt -r requirements-ui.txt
+.\.venv\Scripts\python.exe setup_local_demo.py --training-zip "C:\path\to\nlp_gateway_training_...zip"
+.\Start-Local-Demo.ps1
+```
+
+If a local script is not permitted by the machine policy, use the equivalent commands directly in PowerShell:
+
+```powershell
+$env:NLP_GATEWAY_MODEL_DIR = (Resolve-Path ".\models\qwen3-1.7b").Path
+$env:NLP_GATEWAY_ADAPTER_DIR = (Resolve-Path ".\models\adapter").Path
+$env:NLP_GATEWAY_DRAFT_MODE = "groq"
+$env:GROQ_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Groq API key (hidden)" -AsSecureString)).Password
+.\.venv\Scripts\python.exe -m streamlit run app.py
+Remove-Item Env:GROQ_API_KEY
+```
+
+
+The setup downloads the exact pinned public base model (several GB) and verifies the trained adapter and benchmark checksums. The launcher requests the Groq key in a hidden terminal prompt; it never saves that key in the repository. When a local NVIDIA GPU is available, use the matching official CUDA PyTorch build rather than the example CPU wheel.
+
+Open the localhost address printed by Streamlit. Select Arabic or English, then use **Add next example message** to show the missing-order clarification, follow-up completion, shorter draft and corrected reference. The interface displays the local ticket, masked history, actual protected outbound JSON, live protected draft, locally restored reply and call count. The local reply editor never sends text automatically.
+
+For an explicitly labelled offline fallback with the local trained model:
+
+```powershell
+.\Start-Local-Demo.ps1 -Offline
+```
+
+For the lightweight rules-only development preview (no model, no network):
 
 ```powershell
 python preview.py --language en
 python preview.py --language ar
 python -m unittest discover -s tests -v
+python -m gateway.safety
 ```
 
-Each walkthrough starts with an issue and a missing order reference, then
-adds the reference, asks for a shorter reply, and corrects the reference.
-The output shows the question, active placeholder, protected message, and
-locally restored reply. The same placeholder persists through the edit.
-Repeating the corrected reference produces the same new placeholder in each
-occurrence. Email stays masked in the protected view.
+## 4. Prepare the Hugging Face model package
 
-## Open the local Streamlit preview
-
-In PowerShell, create an environment in this directory and start the app.
+After a successful optimizer run, the helper verifies the archive and builds a public PEFT adapter with a model card populated only by recorded training and A/B measurement evidence:
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-ui.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
+python publish_adapter.py --training-zip "C:\path\to\nlp_gateway_training_...zip"
 ```
 
-Open the local URL printed in the terminal. Choose a reply language and
-click **Add next example message** four times. Use **New ticket** to replay
-the other language. The form accepts additional fictional tickets and
-identifies customer and support-employee messages separately.
+The public package contains the adapter, tokenizer configuration and measured evidence, not private review records or raw training samples. Publish that verified package to the team leader's Hugging Face model repository using an authorized write token. The optional `--publish --repo-id USER/MODEL` action is explicit and uses `HF_TOKEN` from the local environment.
 
-The offline mode uses bounded rules, a UTF-8 byte limit, and fixed reply
-templates. The interface has a local ticket pane and a protected pane. It
-binds to localhost. Use fictional data while evaluating the prototype.
+## References and constraints
 
-## Try the hybrid path after the readiness check
-
-The optional model path combines rule-based spans with exact identifier
-proposals from local Qwen3 weights. Literal email rules take precedence
-when the entire span matches. Differences in span boundaries require review.
-Malformed detector JSON gets one retry. A separate base-model call proposes
-field updates. If an adapter is selected, extraction uses it and slot
-interpretation disables it. The runtime checks 512 cumulative input tokens
-with the Qwen tokenizer. Drafts use the same fictional policy templates.
-
-After installing the appropriate PyTorch build for the machine and the
-packages in `requirements-model.txt`, run with a local copy of
-[Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B).
-
-```powershell
-python preview.py --language ar --model-dir .\models\qwen3-1.7b
-```
-
-An eventual trained adapter can be provided as `--adapter-dir PATH`.
-To use the same path in the app, set the PowerShell environment variable
-`NLP_GATEWAY_MODEL_DIR` to the base directory and optionally
-`NLP_GATEWAY_ADAPTER_DIR` to the adapter directory before launching it.
-Each points to a directory on the same machine.
-
-## Review and freeze the benchmark before training
-
-The `benchmark/` folder contains the existing 100-case draft and its
-review sheets. See [the benchmark instructions](benchmark/README.md) to record
-the reviews and verify the accepted annotation commit. Preserve any work
-already recorded against the same fingerprints.
-
-```powershell
-python benchmark/review_status.py
-```
-
-For evaluation, score the action and correctness of each turn. A strict
-case pass requires every turn to pass, including the correct clarification,
-placeholder continuity, safe restoration, and a useful draft where expected.
-Final state accuracy is an additional measure. Freeze the reviewed set after
-checking separation from the training sources and confirming the token budget.
-
-## Verification status
-
-The CLI walkthroughs, parser checks and observed-output replay ran in the
-development environment. The revised hybrid path and optimizer run await the reviewed benchmark and Kaggle training run. The Streamlit runtime test awaits local installation.
-The primary-reviewed benchmark and scoring rules are frozen at commit 33024cc22163da82ff46c7d0c9544bbb344e81a4. The second reviewer is still pending. The final report and
-recording depend on the marked submission guideline and measured results.
-
-The preflight uses the public [PEFT quantization guide](https://huggingface.co/docs/peft/developer_guides/quantization),
-[bitsandbytes installation guidance](https://huggingface.co/docs/bitsandbytes/main/en/installation),
-and the [Sitr label definitions](https://huggingface.co/datasets/mabahboh/sitr-arabic-pii).
+- [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B), [PEFT quantization](https://huggingface.co/docs/peft/developer_guides/quantization).
+- [Groq supported models](https://console.groq.com/docs/models), [rate limits](https://console.groq.com/docs/rate-limits), [structured responses](https://console.groq.com/docs/structured-outputs), [data controls](https://console.groq.com/docs/your-data).
+- [Presidio analyzer](https://microsoft.github.io/presidio/analyzer/), [CAMeL NER](https://camel-tools.readthedocs.io/en/stable/api/ner.html).
+- The marked submission report and recorded local demo are separate deliverables. Complete them after the measured evaluation and the instructor's submission rubric are available.

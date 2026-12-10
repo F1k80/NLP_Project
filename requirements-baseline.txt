@@ -1,0 +1,4 @@
+# Separate CPU environment for the Presidio + CAMeL comparator.
+presidio-analyzer==2.2.366
+spacy==3.8.7
+camel-tools==1.6.0

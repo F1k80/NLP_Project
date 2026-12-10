@@ -7,3 +7,11 @@ checkpoints/
 private/
 runs/
 data/golden/freeze_manifest.json
+models/
+adapter_publication/
+nlp_gateway_training*/
+nlp_gateway_system*/
+*.zip
+review_blinded*.tsv
+*reviewer_one*
+*reviewer_two*
