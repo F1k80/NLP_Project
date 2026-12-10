@@ -1,0 +1,15 @@
+{
+  ".gitignore": "c3018deca271f61049ad09aa83e939577c8b97c6e741b94f05cb5433070f89f8",
+  "README.md": "7faa51685ef00fbb7c51afdebe69974343a804a8ee9c507e208559f6ef0cdb5b",
+  "config/golden_test_plan.json": "772e5cdb4e4c0be7d1e8d4caeae1d0b30ae411ee3dd0d0439c0618cb1fdd1ac8",
+  "data/case_template.json": "e25869e0d672bafda266c40d2bd8323de8e59f04987361a5aa3afaedb72fe362",
+  "demo.py": "f641fbe4342baacde25a64a596e908b29951755dadd68c3eedbbfa9612e690c3",
+  "gateway/__init__.py": "15f6021c30072b488ca6cd23dfac64638fb2b760f7104ad787e1aa7df3b9e895",
+  "gateway/core.py": "95697472c9b09c5bf2e7fcaad6f3a7ad9f58e763d84b4c29356e59a7942da3c3",
+  "gateway/scoring.py": "fa0eea61aa4a574f3d86e95424561d1aaf3bb28db49bc92a282880a1dfb11aa0",
+  "notebooks/NLP_Gateway_Day1_Readiness.ipynb": "87d397bb08e0260cde06b4cd6380b3b6962b73d8ef33db20e19e35817670c34d",
+  "requirements-core.txt": "680dbe136823d525b76deff19a6810194caa007a939291204d07430c39878d21",
+  "tests/test_core.py": "894e74a33c14d9604cc417c56e2f53e726f3ce906a577d0bae93afd6eedf3b8e",
+  "verification/core_checks.txt": "f2c40ee96972fbfe98c2992356d0eae84f3d0e1964386529593745c73b2fa3c1",
+  "verification/milestone_status.json": "daea19e31b3e174b61a593868f402c147b82b8317c96862a86295e9214477099"
+}

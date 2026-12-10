@@ -1,0 +1,8 @@
+Implementation checkpoint
+Verified on Python 3.12.16.
+Both CLI walkthroughs passed with four turns each. They use fictional inputs.
+The benchmark draft matches its original SHA-256. Its 180 turns have no
+normalized exact match with the 8 walkthrough turns.
+The analysis contract was checked with controlled model responses.
+Review approvals verified against exact fingerprints and committed bytes in fixtures.
+Streamlit, actual model inference and training require their target runtime.

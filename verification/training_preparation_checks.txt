@@ -1,0 +1,9 @@
+December 10 development checkpoint.
+The uploaded Kaggle preflight initialized an NF4 adapter at rank 8 and completed a forward pass.
+Live hybrid extraction was 2/6 exact; both live walkthroughs required review.
+Prepared a unique 600-message fictional supplement and pinned public window selector.
+Verified extraction offsets, group separation, response mask and review import on local fixtures.
+All 63 standard-library checks passed, one Streamlit runtime check skipped.
+The training gate stops before optimizer work while reviews are incomplete.
+Live constrained inference, actual prepared corpus counts and training await Kaggle.
+The 100-case draft and empty reviewer log are unchanged.

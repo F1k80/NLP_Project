@@ -1,0 +1,9 @@
+Verified after the Kaggle readiness upload.
+The six observed model outputs were replayed against explicit development labels.
+Original outputs: 5 structurally valid and 3 exact.
+Rule merge replay: 5 structurally valid and 5 exact. The malformed price example requires review.
+Both CLI walkthroughs passed. 54 unit tests passed; the Streamlit test was skipped.
+The embedded notebook sources match the project and run CPU replay independently.
+The diagnostics export works on a simulated dependency failure.
+The benchmark and review log match the preceding kit byte for byte.
+Live hybrid output and the QLoRA forward check await the GPU notebook run.

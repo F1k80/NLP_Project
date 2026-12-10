@@ -1,0 +1,42 @@
+test_bad_offsets_rejected (test_core.PlaceholderChecks.test_bad_offsets_rejected) ... ok
+test_boolean_offsets_rejected (test_core.PlaceholderChecks.test_boolean_offsets_rejected) ... ok
+test_contact_details_are_not_restored_by_default (test_core.PlaceholderChecks.test_contact_details_are_not_restored_by_default) ... ok
+test_forged_input_token_rejected (test_core.PlaceholderChecks.test_forged_input_token_rejected) ... ok
+test_known_plaintext_in_response_rejected (test_core.PlaceholderChecks.test_known_plaintext_in_response_rejected) ... ok
+test_overlap_requires_review (test_core.PlaceholderChecks.test_overlap_requires_review) ... ok
+test_repeated_arabic_name_reuses_token (test_core.PlaceholderChecks.test_repeated_arabic_name_reuses_token) ... ok
+test_restored_reply_is_not_appended_to_outbound_history (test_core.PlaceholderChecks.test_restored_reply_is_not_appended_to_outbound_history) ... ok
+test_retired_token_rejected_even_if_active_binding_correct (test_core.PlaceholderChecks.test_retired_token_rejected_even_if_active_binding_correct) ... ok
+test_separate_threads_have_different_namespaces (test_core.PlaceholderChecks.test_separate_threads_have_different_namespaces) ... ok
+test_unknown_response_token_rejected (test_core.PlaceholderChecks.test_unknown_response_token_rejected) ... ok
+test_valid_bound_response_restores_locally (test_core.PlaceholderChecks.test_valid_bound_response_restores_locally) ... ok
+test_wrong_case_binding_rejected (test_core.PlaceholderChecks.test_wrong_case_binding_rejected) ... ok
+test_correct_clarification_can_pass_unresolved_case (test_core.ScoringChecks.test_correct_clarification_can_pass_unresolved_case) ... ok
+test_correct_final_turn_cannot_erase_earlier_leak (test_core.ScoringChecks.test_correct_final_turn_cannot_erase_earlier_leak) ... ok
+test_empty_or_incomplete_trace_is_rejected (test_core.ScoringChecks.test_empty_or_incomplete_trace_is_rejected) ... ok
+test_false_ready_is_counted (test_core.ScoringChecks.test_false_ready_is_counted) ... ok
+test_longer_threads_do_not_get_extra_macro_weight (test_core.ScoringChecks.test_longer_threads_do_not_get_extra_macro_weight) ... ok
+test_missing_observation_flags_cannot_be_strings (test_core.ScoringChecks.test_missing_observation_flags_cannot_be_strings) ... ok
+test_ready_coverage_excludes_expected_clarifications (test_core.ScoringChecks.test_ready_coverage_excludes_expected_clarifications) ... ok
+test_arabic_missing_order_question (test_core.StateChecks.test_arabic_missing_order_question) ... ok
+test_budget_counts_prior_turns (test_core.StateChecks.test_budget_counts_prior_turns) ... ok
+test_clear_reference_returns_to_need_info (test_core.StateChecks.test_clear_reference_returns_to_need_info) ... ok
+test_employee_style_edit_keeps_confirmed_facts (test_core.StateChecks.test_employee_style_edit_keeps_confirmed_facts) ... ok
+test_evidence_from_another_turn_is_rejected (test_core.StateChecks.test_evidence_from_another_turn_is_rejected) ... ok
+test_explicit_correction_allocates_new_token (test_core.StateChecks.test_explicit_correction_allocates_new_token) ... ok
+test_failed_turn_does_not_commit_partial_vault (test_core.StateChecks.test_failed_turn_does_not_commit_partial_vault) ... ok
+test_fifth_input_turn_requires_review (test_core.StateChecks.test_fifth_input_turn_requires_review) ... ok
+test_follow_up_completes_known_issue (test_core.StateChecks.test_follow_up_completes_known_issue) ... ok
+test_invented_reference_is_rejected (test_core.StateChecks.test_invented_reference_is_rejected) ... ok
+test_manual_review_lock_cannot_be_bypassed_by_next_turn (test_core.StateChecks.test_manual_review_lock_cannot_be_bypassed_by_next_turn) ... ok
+test_missing_both_has_targeted_question_and_no_payload (test_core.StateChecks.test_missing_both_has_targeted_question_and_no_payload) ... ok
+test_missing_issue_does_not_request_name (test_core.StateChecks.test_missing_issue_does_not_request_name) ... ok
+test_name_is_optional_for_ready_case (test_core.StateChecks.test_name_is_optional_for_ready_case) ... ok
+test_protected_payload_excludes_raw_identifiers (test_core.StateChecks.test_protected_payload_excludes_raw_identifiers) ... ok
+test_unexplained_reference_change_requires_review (test_core.StateChecks.test_unexplained_reference_change_requires_review) ... ok
+test_unsupported_issue_requires_review (test_core.StateChecks.test_unsupported_issue_requires_review) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 0.005s
+
+OK

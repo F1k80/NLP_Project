@@ -1,0 +1,508 @@
+{
+  "input_zip_sha256": "affdecbde7ec8262cf32c9b1d426a3cf2458bde1183d40af7334ba9f0f6629aa",
+  "observed": {
+    "scope": "Development checks and forward-only adapter preflight",
+    "model_id": "Qwen/Qwen3-1.7B",
+    "model_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "previous_run_sha256": "b140f23434bea5b6f8eaf583b9ecc34bb729c0e01f402a1669d10e6c58036268",
+    "training_steps": 0,
+    "golden_cases_used": 0,
+    "stages": {
+      "observed_output_replay": {
+        "status": "EXECUTED",
+        "details": {
+          "scope": "Same six development examples, using already observed outputs",
+          "base": {
+            "examples": 6,
+            "valid": 5,
+            "exact": 3,
+            "cases": [
+              {
+                "id": "dev_en_person_case",
+                "valid": true,
+                "exact": true,
+                "missed": [],
+                "extra": []
+              },
+              {
+                "id": "dev_ar_person_case",
+                "valid": true,
+                "exact": true,
+                "missed": [],
+                "extra": []
+              },
+              {
+                "id": "dev_en_email",
+                "valid": true,
+                "exact": false,
+                "missed": [
+                  {
+                    "start": 31,
+                    "end": 47,
+                    "type": "EMAIL",
+                    "text": "lina@example.com"
+                  }
+                ],
+                "extra": [
+                  {
+                    "start": 31,
+                    "end": 47,
+                    "type": "PERSON",
+                    "text": "lina@example.com"
+                  }
+                ]
+              },
+              {
+                "id": "dev_ar_case_repeat",
+                "valid": true,
+                "exact": false,
+                "missed": [
+                  {
+                    "start": 39,
+                    "end": 47,
+                    "type": "CASE_REF",
+                    "text": "DEMO-٠٤٤"
+                  }
+                ],
+                "extra": []
+              },
+              {
+                "id": "dev_mixed",
+                "valid": true,
+                "exact": true,
+                "missed": [],
+                "extra": []
+              },
+              {
+                "id": "dev_negative",
+                "valid": false,
+                "exact": false,
+                "review_reason": "Local model did not return valid JSON"
+              }
+            ]
+          },
+          "rule_merge": {
+            "examples": 6,
+            "valid": 5,
+            "exact": 5,
+            "cases": [
+              {
+                "id": "dev_en_person_case",
+                "valid": true,
+                "exact": true,
+                "missed": [],
+                "extra": []
+              },
+              {
+                "id": "dev_ar_person_case",
+                "valid": true,
+                "exact": true,
+                "missed": [],
+                "extra": []
+              },
+              {
+                "id": "dev_en_email",
+                "valid": true,
+                "exact": true,
+                "missed": [],
+                "extra": []
+              },
+              {
+                "id": "dev_ar_case_repeat",
+                "valid": true,
+                "exact": true,
+                "missed": [],
+                "extra": []
+              },
+              {
+                "id": "dev_mixed",
+                "valid": true,
+                "exact": true,
+                "missed": [],
+                "extra": []
+              },
+              {
+                "id": "dev_negative",
+                "valid": false,
+                "exact": false,
+                "review_reason": "Local model did not return valid JSON"
+              }
+            ]
+          }
+        },
+        "seconds": 0.0
+      },
+      "dependencies": {
+        "status": "EXECUTED",
+        "details": {
+          "torch": "2.11.0+cu130",
+          "transformers": "4.57.1",
+          "accelerate": "1.11.0",
+          "datasets": "4.3.0",
+          "peft": "0.17.1",
+          "bitsandbytes": "0.50.2"
+        },
+        "seconds": 18.78
+      },
+      "device": {
+        "status": "EXECUTED",
+        "details": {
+          "gpu": "Tesla T4",
+          "compute_capability": [
+            7,
+            5
+          ],
+          "torch": "2.11.0+cu130",
+          "cuda_build": "13.0",
+          "native_bf16": false
+        },
+        "seconds": 5.35
+      },
+      "pinned_model": {
+        "status": "EXECUTED",
+        "details": "/root/.cache/huggingface/hub/models--Qwen--Qwen3-1.7B/snapshots/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+        "seconds": 16.09
+      },
+      "live_hybrid": {
+        "status": "EXECUTED",
+        "details": {
+          "detector": {
+            "examples": 6,
+            "valid": 4,
+            "exact": 2,
+            "cases": [
+              {
+                "id": "dev_en_person_case",
+                "valid": true,
+                "exact": true,
+                "missed": [],
+                "extra": [],
+                "seconds": 3.345
+              },
+              {
+                "id": "dev_ar_person_case",
+                "valid": true,
+                "exact": false,
+                "missed": [
+                  {
+                    "start": 8,
+                    "end": 19,
+                    "type": "PERSON",
+                    "text": "نورة السالم"
+                  }
+                ],
+                "extra": [
+                  {
+                    "start": 0,
+                    "end": 19,
+                    "type": "PERSON",
+                    "text": "العميلة نورة السالم"
+                  }
+                ],
+                "seconds": 7.051
+              },
+              {
+                "id": "dev_en_email",
+                "valid": true,
+                "exact": true,
+                "missed": [],
+                "extra": [],
+                "seconds": 2.143
+              },
+              {
+                "id": "dev_ar_case_repeat",
+                "valid": false,
+                "exact": false,
+                "review_reason": "Local model proposed an identifier absent from the source",
+                "seconds": 5.827
+              },
+              {
+                "id": "dev_mixed",
+                "valid": false,
+                "exact": false,
+                "review_reason": "Overlapping entity proposals require review",
+                "seconds": 6.789
+              },
+              {
+                "id": "dev_negative",
+                "valid": true,
+                "exact": false,
+                "missed": [],
+                "extra": [
+                  {
+                    "start": 36,
+                    "end": 46,
+                    "type": "FINANCIAL_ID",
+                    "text": "٢٥٠ ريالاً"
+                  }
+                ],
+                "seconds": 1.403
+              }
+            ]
+          },
+          "walkthroughs": {
+            "en": {
+              "actions_match": false,
+              "asked_for_missing_order_only": false,
+              "edit_kept_order_placeholder": false,
+              "correction_replaced_order_placeholder": false,
+              "final_reply_uses_corrected_reference": false,
+              "turns": [
+                {
+                  "expected_action": "NEED_INFO",
+                  "observed_action": "REVIEW_REQUIRED",
+                  "missing_fields": [],
+                  "reason": "Local model did not return valid JSON",
+                  "order_placeholder": null,
+                  "protected_message": null,
+                  "local_reply": null,
+                  "seconds": 5.825
+                },
+                {
+                  "expected_action": "READY",
+                  "observed_action": "REVIEW_REQUIRED",
+                  "missing_fields": [],
+                  "reason": "Start a new ticket after review",
+                  "order_placeholder": null,
+                  "protected_message": null,
+                  "local_reply": null,
+                  "seconds": 0.0
+                },
+                {
+                  "expected_action": "READY",
+                  "observed_action": "REVIEW_REQUIRED",
+                  "missing_fields": [],
+                  "reason": "Start a new ticket after review",
+                  "order_placeholder": null,
+                  "protected_message": null,
+                  "local_reply": null,
+                  "seconds": 0.0
+                },
+                {
+                  "expected_action": "READY",
+                  "observed_action": "REVIEW_REQUIRED",
+                  "missing_fields": [],
+                  "reason": "Start a new ticket after review",
+                  "order_placeholder": null,
+                  "protected_message": null,
+                  "local_reply": null,
+                  "seconds": 0.0
+                }
+              ]
+            },
+            "ar": {
+              "actions_match": false,
+              "asked_for_missing_order_only": false,
+              "edit_kept_order_placeholder": false,
+              "correction_replaced_order_placeholder": false,
+              "final_reply_uses_corrected_reference": false,
+              "turns": [
+                {
+                  "expected_action": "NEED_INFO",
+                  "observed_action": "REVIEW_REQUIRED",
+                  "missing_fields": [],
+                  "reason": "Local model did not return valid JSON",
+                  "order_placeholder": null,
+                  "protected_message": null,
+                  "local_reply": null,
+                  "seconds": 7.005
+                },
+                {
+                  "expected_action": "READY",
+                  "observed_action": "REVIEW_REQUIRED",
+                  "missing_fields": [],
+                  "reason": "Start a new ticket after review",
+                  "order_placeholder": null,
+                  "protected_message": null,
+                  "local_reply": null,
+                  "seconds": 0.0
+                },
+                {
+                  "expected_action": "READY",
+                  "observed_action": "REVIEW_REQUIRED",
+                  "missing_fields": [],
+                  "reason": "Start a new ticket after review",
+                  "order_placeholder": null,
+                  "protected_message": null,
+                  "local_reply": null,
+                  "seconds": 0.0
+                },
+                {
+                  "expected_action": "READY",
+                  "observed_action": "REVIEW_REQUIRED",
+                  "missing_fields": [],
+                  "reason": "Start a new ticket after review",
+                  "order_placeholder": null,
+                  "protected_message": null,
+                  "local_reply": null,
+                  "seconds": 0.0
+                }
+              ]
+            }
+          },
+          "peak_allocated_gib": 3.253
+        },
+        "seconds": 74.56
+      },
+      "qlora_forward": {
+        "status": "EXECUTED",
+        "details": {
+          "quantization": "NF4",
+          "adapter_rank": 8,
+          "adapter_alpha": 16,
+          "optimizer_updates": 0,
+          "trainable_parameters": 8716288,
+          "forward_loss_finite": true,
+          "smoke_loss": 0.461907,
+          "masked_prompt_tokens": 170,
+          "supervised_tokens": 40,
+          "peak_allocated_gib": 2.426
+        },
+        "seconds": 6.62
+      },
+      "source_label_audit": {
+        "status": "EXECUTED",
+        "details": {
+          "mabahboh/sitr-arabic-pii": {
+            "status": "SAMPLED",
+            "revision": "9635384c7e241c57258ac8db73120deba3f34223",
+            "sample_target": 64,
+            "scanned": 64,
+            "sampled": 64,
+            "valid": 64,
+            "within_512_source_tokens": 62,
+            "nonoverlapping": 64,
+            "potentially_usable_whole_rows": 15,
+            "source_label_counts": {
+              "account_number": 8,
+              "api_key": 2,
+              "boundary_number": 4,
+              "card_cvv": 2,
+              "commercial_registration": 1,
+              "contract_number": 4,
+              "db_connection": 2,
+              "deed_number": 8,
+              "employee_id": 6,
+              "gulf_phone": 1,
+              "insurance_policy": 10,
+              "iqama": 15,
+              "kuwait_civil_id": 4,
+              "medical_record_number": 2,
+              "medicine_name": 3,
+              "national_address": 2,
+              "national_id": 10,
+              "passport_number": 4,
+              "postal_code": 3,
+              "private_address": 6,
+              "private_date": 7,
+              "private_email": 16,
+              "private_phone": 27,
+              "qatar_qid": 1,
+              "short_address": 4,
+              "spoken_iqama": 2,
+              "syria_phone": 1,
+              "vehicle_plate": 2,
+              "visitor_number": 1
+            },
+            "candidate_target_label_counts": {
+              "ADDRESS": 12,
+              "EMAIL": 16,
+              "FINANCIAL_ID": 10,
+              "PHONE": 29
+            },
+            "unmapped_label_counts": {
+              "api_key": 2,
+              "boundary_number": 4,
+              "commercial_registration": 1,
+              "contract_number": 4,
+              "db_connection": 2,
+              "deed_number": 8,
+              "employee_id": 6,
+              "insurance_policy": 10,
+              "iqama": 15,
+              "kuwait_civil_id": 4,
+              "medical_record_number": 2,
+              "medicine_name": 3,
+              "national_id": 10,
+              "passport_number": 4,
+              "postal_code": 3,
+              "private_date": 7,
+              "qatar_qid": 1,
+              "spoken_iqama": 2,
+              "vehicle_plate": 2,
+              "visitor_number": 1
+            },
+            "malformed_rows": {}
+          },
+          "gretelai/synthetic_pii_finance_multilingual": {
+            "status": "SAMPLED",
+            "revision": "7b844d16738527a04264f50214cb426a4cea0897",
+            "sample_target": 64,
+            "scanned": 135,
+            "sampled": 64,
+            "valid": 64,
+            "within_512_source_tokens": 64,
+            "nonoverlapping": 64,
+            "potentially_usable_whole_rows": 6,
+            "source_label_counts": {
+              "account_pin": 2,
+              "bank_routing_number": 2,
+              "bban": 3,
+              "company": 68,
+              "credit_card_number": 3,
+              "customer_id": 1,
+              "date": 133,
+              "date_of_birth": 3,
+              "date_time": 1,
+              "driver_license_number": 2,
+              "email": 11,
+              "employee_id": 2,
+              "iban": 11,
+              "ipv4": 2,
+              "ipv6": 2,
+              "local_latlng": 3,
+              "name": 87,
+              "passport_number": 2,
+              "password": 2,
+              "phone_number": 11,
+              "street_address": 45,
+              "swift_bic_code": 2,
+              "time": 14,
+              "user_name": 1
+            },
+            "candidate_target_label_counts": {
+              "ADDRESS": 45,
+              "EMAIL": 11,
+              "FINANCIAL_ID": 19,
+              "PERSON": 87,
+              "PHONE": 11
+            },
+            "unmapped_label_counts": {
+              "bank_routing_number": 2,
+              "company": 68,
+              "customer_id": 1,
+              "date": 133,
+              "date_of_birth": 3,
+              "date_time": 1,
+              "driver_license_number": 2,
+              "employee_id": 2,
+              "ipv4": 2,
+              "ipv6": 2,
+              "local_latlng": 3,
+              "passport_number": 2,
+              "password": 2,
+              "swift_bic_code": 2,
+              "time": 14,
+              "user_name": 1
+            },
+            "malformed_rows": {}
+          }
+        },
+        "seconds": 3.67
+      }
+    },
+    "runs_by_status": {
+      "EXECUTED": 7
+    }
+  }
+}
