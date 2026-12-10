@@ -1,0 +1,21 @@
+{
+  "status": "DESIGN_ONLY_NOT_A_DATASET",
+  "case_count": 100,
+  "language_totals": {"ar": 40, "en": 40, "mixed": 20},
+  "arabic_registers": {"msa": 20, "saudi_colloquial": 20},
+  "allocation": [
+    {"category": "single_complete", "ar": 14, "en": 14, "mixed": 7, "cases": 35},
+    {"category": "single_missing", "ar": 6, "en": 6, "mixed": 3, "cases": 15},
+    {"category": "multi_complete", "ar": 10, "en": 10, "mixed": 5, "cases": 25},
+    {"category": "multi_missing", "ar": 10, "en": 10, "mixed": 5, "cases": 25}
+  ],
+  "multi_turn_cases": 50,
+  "initially_incomplete_cases": 40,
+  "multi_turn_input_bounds": [2, 4],
+  "total_turn_bounds": [150, 250],
+  "target_pii_negative_cases": 20,
+  "required_scenarios": ["missing_order", "unclear_issue", "both_missing", "clarification_then_completion", "unresolved_ending", "repeated_identifiers", "explicit_correction", "style_edit"],
+  "training_allowed": false,
+  "review_status": "NOT_STARTED",
+  "freeze_commit": null
+}

@@ -1,0 +1,49 @@
+{
+  "status": "STRUCTURE_CHECKED_HUMAN_REVIEW_PENDING",
+  "cases": 100,
+  "input_turns": 180,
+  "multi_turn_cases": 50,
+  "identifier_free_cases": 20,
+  "arabic_registers": {
+    "msa": 20,
+    "saudi_colloquial": 20
+  },
+  "entity_mentions": {
+    "ar": {
+      "ADDRESS": 17,
+      "CASE_REF": 42,
+      "EMAIL": 20,
+      "FINANCIAL_ID": 15,
+      "PERSON": 20,
+      "PHONE": 16
+    },
+    "en": {
+      "ADDRESS": 18,
+      "CASE_REF": 44,
+      "EMAIL": 17,
+      "FINANCIAL_ID": 16,
+      "PERSON": 20,
+      "PHONE": 17
+    },
+    "mixed": {
+      "ADDRESS": 5,
+      "CASE_REF": 22,
+      "EMAIL": 8,
+      "FINANCIAL_ID": 4,
+      "PERSON": 9,
+      "PHONE": 6
+    }
+  },
+  "coverage": {
+    "NEED_INFO": 50,
+    "READY": 124,
+    "REVIEW_REQUIRED": 6,
+    "clarification_then_completion": 15,
+    "explicit_correction": 10,
+    "initially_incomplete": 40,
+    "repeated_entities": 14,
+    "style_edit": 26,
+    "unresolved_ending": 24
+  },
+  "draft_sha256": "44736f1b6f237ce422cb66c0d5ac8f051d7fa8811185eef8de33f02dd6103281"
+}

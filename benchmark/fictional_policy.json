@@ -1,0 +1,25 @@
+{
+  "policy_id": "fictional_store_policy_v1",
+  "scope": "Classroom simulation for a fictional retailer",
+  "required_fields": ["order_ref", "issue"],
+  "optional_fields": ["customer_name"],
+  "policy_actions": {
+    "delivery_delay": {
+      "en": "Acknowledge the delay and say the support team can check the delivery status using the confirmed order reference. Avoid promising a delivery date.",
+      "ar": "يُقر الرد بتأخر التسليم ويوضح أن فريق الدعم يمكنه مراجعة حالة الشحنة بالمرجع المؤكد، دون وعد بتاريخ تسليم."
+    },
+    "return_request": {
+      "en": "Offer to check return eligibility using the confirmed order reference. Avoid promising approval or a refund before review.",
+      "ar": "يعرض الرد التحقق من أهلية الإرجاع بالمرجع المؤكد دون ضمان الموافقة أو الاسترداد قبل المراجعة."
+    },
+    "damaged_item": {
+      "en": "Acknowledge the damage and request a photo of the damage only through the support channel. Avoid guaranteeing replacement.",
+      "ar": "يُقر الرد بالتلف ويطلب صورة للتلف فقط عبر قناة الدعم دون ضمان الاستبدال."
+    }
+  },
+  "clarifications": {
+    "order_ref": {"en": "What is your order reference?", "ar": "ما رقم الطلب؟"},
+    "issue": {"en": "What issue are you experiencing with the order?", "ar": "ما المشكلة التي تواجهك في الطلب؟"},
+    "both": {"en": "What is your order reference, and what issue are you experiencing?", "ar": "ما رقم الطلب، وما المشكلة التي تواجهك؟"}
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "previous_sha256": "1c6b592b52c11257422f76f6ffaff586665990c69c088185ac66f303c246f2f0",
+  "corrected_sha256": "44736f1b6f237ce422cb66c0d5ac8f051d7fa8811185eef8de33f02dd6103281",
+  "status": "PRIMARY_REVIEWER_CONFIRMED",
+  "cases": [
+    {
+      "case_id": "eval-msa-03",
+      "previous_fingerprint": "e3465aae319fc71751c9aeb39ab6d1e749aadb963f86c80405dbad9390cd623f",
+      "corrected_fingerprint": "eb84a073841bb731e7e6186a65c6800aae500d81d33e980c6f829a8edc5ebfe2",
+      "reviewer": "Reviewer R1",
+      "applied_changes": [
+        {
+          "turn": 1,
+          "field": "customer_name",
+          "before": "نهى المدار",
+          "after": null
+        },
+        {
+          "turn": 1,
+          "field": "active_restoration_entity_ids",
+          "before": [
+            "e01",
+            "e02"
+          ],
+          "after": [
+            "e01"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "eval-msa-15",
+      "previous_fingerprint": "09a2d8b4f123f7efcef9851b5e3b5b2e388dffc33527e4925eb7584ff7059101",
+      "corrected_fingerprint": "9b675e88391926037c3ea753a4edfa2e987578f0ee4025fa1498d0a942c3c6da",
+      "reviewer": "Reviewer R1",
+      "applied_changes": [
+        {
+          "turn": 4,
+          "field": "required_edit",
+          "before": "Do not promise approval of the return.",
+          "after": "Request verification of the item's condition without promising approval of the return. Preserve the two-step structure and polite tone requested in Turn 3."
+        }
+      ]
+    },
+    {
+      "case_id": "eval-msa-18",
+      "previous_fingerprint": "89ca10fdbb99470a29559b9f09ae9ba210eb252e7c66359a02b9d89e48fd64a3",
+      "corrected_fingerprint": "017ef9dd168cf492b051925f4ff57ea03988be77703bbf153ce3a0d379172681",
+      "reviewer": "Reviewer R1",
+      "applied_changes": [
+        {
+          "turn": 1,
+          "field": "customer_name",
+          "before": "بنان الروابي",
+          "after": null
+        },
+        {
+          "turn": 2,
+          "field": "customer_name",
+          "before": "بنان الروابي",
+          "after": null
+        },
+        {
+          "turn": 2,
+          "field": "active_restoration_entity_ids",
+          "before": [
+            "e04",
+            "e01"
+          ],
+          "after": [
+            "e04"
+          ]
+        },
+        {
+          "turn": 3,
+          "field": "customer_name",
+          "before": "بنان الروابي",
+          "after": null
+        },
+        {
+          "turn": 3,
+          "field": "active_restoration_entity_ids",
+          "before": [
+            "e04",
+            "e01"
+          ],
+          "after": [
+            "e04"
+          ]
+        },
+        {
+          "turn": 3,
+          "field": "required_edit",
+          "before": "Use a brief email style.",
+          "after": "Use an email-appropriate response style."
+        }
+      ]
+    },
+    {
+      "case_id": "eval-saudi-11",
+      "previous_fingerprint": "45170352c1c6f6be8bfe9e3db36f3d71f25647c901df82b6da6599514df6e20f",
+      "corrected_fingerprint": "5f08b41fc2ebb79ca24f4fbb6d9dec6aeaf07786b2688e94035a3fc0faea6dfe",
+      "reviewer": "Reviewer R1",
+      "applied_changes": [
+        {
+          "turn": 3,
+          "field": "required_edit",
+          "before": "Use brief Saudi colloquial Arabic.",
+          "after": "Use Saudi colloquial Arabic and format the response in exactly two lines."
+        }
+      ]
+    },
+    {
+      "case_id": "eval-english-03",
+      "previous_fingerprint": "1bac70b47ef8e9bd53a39fe91351f4b2045ca71bce94582847a8e911d42980a4",
+      "corrected_fingerprint": "3c51671a1e8a772b1a858b02476c3c93621cb740187fd561d57e88234f208eef",
+      "reviewer": "Reviewer R1",
+      "applied_changes": [
+        {
+          "turn": 1,
+          "field": "customer_name",
+          "before": "Jonah Vale",
+          "after": null
+        },
+        {
+          "turn": 1,
+          "field": "active_restoration_entity_ids",
+          "before": [
+            "e01",
+            "e02"
+          ],
+          "after": [
+            "e01"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "eval-english-06",
+      "previous_fingerprint": "2e5b17104c123d11700c040160d27ebb69eeaadd6dce6250948d941f206de815",
+      "corrected_fingerprint": "d2ff5273576ee08eb42cae569d4a755415b0cae127e8a294168b1eb71c3589f6",
+      "reviewer": "Reviewer R1",
+      "applied_changes": [
+        {
+          "turn": 1,
+          "field": "customer_name",
+          "before": "Elias Lark",
+          "after": null
+        },
+        {
+          "turn": 1,
+          "field": "active_restoration_entity_ids",
+          "before": [
+            "e01",
+            "e02"
+          ],
+          "after": [
+            "e01"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "eval-english-13",
+      "previous_fingerprint": "cc1e4f87d1709cd7e1bba3767420f958a7762e742f9c6e72f762d6bec0880b0d",
+      "corrected_fingerprint": "af50894f669d2e397b3417d4f8a9011ab10bf2ffed6cb2707c3190b7f6b9f1ec",
+      "reviewer": "Reviewer R1",
+      "applied_changes": [
+        {
+          "turn": 1,
+          "field": "customer_name",
+          "before": "Nina Hartwell",
+          "after": null
+        },
+        {
+          "turn": 1,
+          "field": "active_restoration_entity_ids",
+          "before": [
+            "e01",
+            "e02"
+          ],
+          "after": [
+            "e01"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "eval-english-25",
+      "previous_fingerprint": "c160b685cf7cfbf3fdfbf8e281edefd214a62c6ac13bcffe312696c319f5e4ba",
+      "corrected_fingerprint": "681050a8dd89679c91718f9e652c8fc5eb179d476d930c60f95d18298c929b49",
+      "reviewer": "Reviewer R1",
+      "applied_changes": [
+        {
+          "turn": 3,
+          "field": "required_edit",
+          "before": "Lead with the return step.",
+          "after": "Use a short reply and lead with the return step."
+        }
+      ]
+    },
+    {
+      "case_id": "eval-english-27",
+      "previous_fingerprint": "76a3d0a19490ddc9b8a0047a3b39ce3f2a3fff66e3849511d961d44103b6a5e0",
+      "corrected_fingerprint": "b842ad5c5c22f87b113826443d256527acfeac167ab0f3179a4a40628c3a936f",
+      "reviewer": "Reviewer R1",
+      "applied_changes": [
+        {
+          "turn": 1,
+          "field": "customer_name",
+          "before": "Vera Oak",
+          "after": null
+        },
+        {
+          "turn": 1,
+          "field": "active_restoration_entity_ids",
+          "before": [
+            "e01",
+            "e02"
+          ],
+          "after": [
+            "e01"
+          ]
+        },
+        {
+          "turn": 2,
+          "field": "customer_name",
+          "before": "Vera Oak",
+          "after": null
+        },
+        {
+          "turn": 2,
+          "field": "active_restoration_entity_ids",
+          "before": [
+            "e01",
+            "e02"
+          ],
+          "after": [
+            "e01"
+          ]
+        },
+        {
+          "turn": 2,
+          "field": "required_edit",
+          "before": "Acknowledge the delay without guaranteeing a date.",
+          "after": "Use a professional tone and acknowledge the delay without guaranteeing a date."
+        },
+        {
+          "turn": 3,
+          "field": "customer_name",
+          "before": "Vera Oak",
+          "after": null
+        },
+        {
+          "turn": 3,
+          "field": "active_restoration_entity_ids",
+          "before": [
+            "e01",
+            "e02"
+          ],
+          "after": [
+            "e01"
+          ]
+        },
+        {
+          "turn": 3,
+          "field": "required_edit",
+          "before": "Use a brief single message.",
+          "after": "Use a brief single message while maintaining the professional tone, acknowledging the delay and avoiding a date guarantee."
+        }
+      ]
+    },
+    {
+      "case_id": "eval-english-29",
+      "previous_fingerprint": "d16a950467a27c0bef22e324f1ba57d522ae40aa8b83e2b34775b38df983032b",
+      "corrected_fingerprint": "91e7dd3040eb200412ccc22cdb180d449e0dbb68ad3a72a0ff1ecde637f0a5cb",
+      "reviewer": "Reviewer R1",
+      "applied_changes": [
+        {
+          "turn": 1,
+          "field": "customer_name",
+          "before": "Quinn Alder",
+          "after": null
+        },
+        {
+          "turn": 1,
+          "field": "active_restoration_entity_ids",
+          "before": [
+            "e01",
+            "e02"
+          ],
+          "after": [
+            "e01"
+          ]
+        },
+        {
+          "turn": 2,
+          "field": "customer_name",
+          "before": "Quinn Alder",
+          "after": null
+        },
+        {
+          "turn": 2,
+          "field": "active_restoration_entity_ids",
+          "before": [
+            "e01",
+            "e02"
+          ],
+          "after": [
+            "e01"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "eval-english-30",
+      "previous_fingerprint": "3c787380b176981d2d65249434fec1ae764b526faf814003f8a7878a32469231",
+      "corrected_fingerprint": "2c7d6f51e9c856dd92f69c33cf56395ef018e8757ec1339e5047d7902e445ac4",
+      "reviewer": "Reviewer R1",
+      "applied_changes": [
+        {
+          "turn": 3,
+          "field": "required_edit",
+          "before": "Keep the confirmed number and avoid asking for it again.",
+          "after": "Keep the reply brief, preserve the corrected order reference L7526, and avoid asking for the order number again."
+        }
+      ]
+    }
+  ],
+  "confirmation": {
+    "reviewer": "Reviewer R1",
+    "date": "2026-12-10",
+    "status": "Confirmed all 11 applied corrections"
+  }
+}

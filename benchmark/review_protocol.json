@@ -1,0 +1,11 @@
+{
+  "planned_team_reviewers": 2,
+  "minimum_reviewers_before_training": 1,
+  "primary_review_status": "100_CASES_ACCEPTED",
+  "second_review_status": "PENDING",
+  "decision_date": "2026-12-10",
+  "decision_basis": "The primary team member completed the entire review, requested 11 changes and approved all applied corrections. The group leader requested continuation while the second member completes an independent review.",
+  "evaluation_rule": "Use this fixed annotation revision for the pre-registered comparison. A later review may confirm it or suggest separately recorded post-freeze revisions; preserve the original frozen evaluation.",
+  "proposal_deviation": "The proposal planned two reviews before training. One complete team review is recorded now and the second is pending.",
+  "review_identifiers": "Pseudonymous public review evidence; original team member reviews retained privately."
+}

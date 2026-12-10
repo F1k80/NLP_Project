@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Test Review | NLP Gateway</title>
+<style>
+:root{font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;color:#202a32;background:#f2f5f7;--accent:#146864;--border:#d6dee3}
+*{box-sizing:border-box}
+body{margin:0}
+main{max-width:1060px;margin:0 auto;padding:36px 24px 70px}
+h1{font-size:28px;line-height:1.2;margin:0 0 8px;letter-spacing:-.6px}h2{font-size:20px}h3{font-size:16px;margin:0 0 8px}
+p{margin:6px 0 16px}header p,.muted{color:#586770}
+.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:22px;margin:16px 0}
+.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:end}.controls>*{flex:1;min-width:160px}
+label{display:block;font-weight:600;font-size:13px;color:#3e515a;margin:0 0 5px}
+button,select,input,textarea{font:inherit;border:1px solid #bac8d0;border-radius:7px;padding:9px 12px;max-width:100%;background:white;color:inherit}
+input[type=text],textarea,select{width:100%}button{cursor:pointer;font-weight:600}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #54c4bf;outline-offset:2px}
+.bar{height:8px;background:#e0e6e9;border-radius:10px;overflow:hidden;margin:12px 0}.bar div{height:100%;background:var(--accent);width:0}
+.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.nav select{flex:1;min-width:160px}
+.tag{font-size:12px;font-weight:600;border:1px solid var(--border);padding:3px 8px;border-radius:6px;display:inline-block;margin:2px 5px 2px 0}
+.turn{border:1px solid var(--border);border-radius:10px;padding:18px;margin:14px 0}
+.turnhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.action{font-size:12px;font-weight:700;color:#fff;background:#927127;border-radius:5px;padding:4px 8px}
+.action.ready{background:#146864}.action.review{background:#985134}
+.inputtext{background:#f4f7f9;padding:14px;border-radius:7px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;margin:12px 0}
+mark{background:#d7ece9;color:#173c39;border-radius:3px;padding:1px 2px}
+.entity{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin:4px 0;overflow-wrap:anywhere}
+.entity strong{font-size:11px;min-width:105px;color:#356562}
+.kv{display:grid;grid-template-columns:minmax(100px,1fr) 2fr;gap:6px 12px;margin:12px 0;font-size:14px}
+.kv dt{color:#455963}.kv dd{margin:0;overflow-wrap:anywhere}
+.checklist{margin:10px 0 18px;padding-left:22px;font-size:14px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.notice{color:#425861;font-size:13px}.warning{color:#8b4c23}
+@media(max-width:550px){main{padding:22px 12px}.card{padding:14px}.turn{padding:12px}.kv{grid-template-columns:1fr}.kv dd{padding-bottom:5px}.controls>*{min-width:120px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>Golden test review</h1><p>Customer support privacy gateway · 100 independent cases · 180 input turns</p></header>
+<section class="card" aria-label="Reviewer and progress">
+<div class="controls">
+<div><label for="reviewer">Reviewer full name</label><input type="text" id="reviewer" placeholder="Enter your own name" autocomplete="name"></div>
+<div><label for="filter">Show cases</label><select id="filter"><option value="all">All cases</option><option value="pending">Awaiting review</option><option value="revise">Needs revision</option></select></div>
+<div><label for="language">Language</label><select id="language"><option value="all">All languages</option><option value="ar">Arabic</option><option value="en">English</option><option value="mixed">Mixed</option></select></div>
+</div>
+<p id="progress" aria-live="polite" class="notice" style="margin-top:14px"></p>
+<div class="bar"><div id="barFill"></div></div>
+<div class="actions">
+<button id="export" class="primary">Export my review</button>
+<button id="importButton">Import saved review</button>
+<input type="file" id="importFile" accept=".json,application/json" hidden>
+<span class="notice" id="saveMessage" aria-live="polite"></span>
+</div>
+</section>
+<section class="card">
+<h3>Review checklist</h3>
+<ul class="checklist"><li>Read every turn in the thread. Confirm that the highlighted values are the complete sensitive spans and their labels are correct.</li>
+<li>Check that required order and issue facts have actual source evidence. Names are optional. Missing details should trigger a targeted question.</li>
+<li>Check placeholder reuse, corrected references, permitted restoration, and the final expected action. A style edit should preserve confirmed facts.</li></ul>
+<div class="nav"><button id="prev" aria-label="Previous case">← Previous</button><select id="caseList" aria-label="Choose case"></select><button id="next" aria-label="Next case">Next →</button></div>
+<div id="case" aria-live="polite"></div>
+<div id="verdict">
+<label for="notes">Notes / exact correction if needed</label>
+<textarea id="notes" rows="3" placeholder="Identify the turn and explain the annotation or expected-action change."></textarea>
+<div class="actions">
+<button id="accept" class="primary">Accept case and continue</button>
+<button id="revise">Needs revision and continue</button>
+<span id="decision" class="notice"></span>
+</div>
+</div>
+<div id="done" hidden class="notice">No matching cases. Export your completed review above.</div>
+</section>
+<p class="muted" style="font-size:12px">Each reviewer independently exports a separate JSON file. Export partial progress before closing the page. Any revised case must be checked against the corrected annotations.</p>
+</main>
+<script type="application/json" id="dataset">__DATA__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("dataset").textContent);
+const byId=new Map(data.cases.map(c=>[c.case_id,c]));
+const $=id=>document.getElementById(id);
+let reviews={}, chosen=data.cases[0].case_id;
+function node(tag,value,cls){const e=document.createElement(tag);if(value!==undefined)e.textContent=value;if(cls)e.className=cls;return e}
+function append(list,term,value){list.append(node("dt",term),node("dd",value||"—"))}
+function visible(){return data.cases.filter(c=>($("language").value==="all"||c.language===$("language").value)&&
+ ($("filter").value==="all"||($("filter").value==="pending"&&!reviews[c.case_id])||reviews[c.case_id]?.decision===$("filter").value))}
+function choose(id){chosen=id;render()}
+function reviewed(){return Object.keys(reviews).length}
+function render(){
+ const count=reviewed(), accepted=Object.values(reviews).filter(r=>r.decision==="accept").length;
+ $("progress").textContent=count+" / "+data.cases.length+" cases reviewed · "+accepted+" accepted · "+(count-accepted)+" need revision";
+ $("barFill").style.width=(100*count/data.cases.length)+"%";
+ const list=visible();if(!list.some(c=>c.case_id===chosen))chosen=list[0]?.case_id||null;
+ $("caseList").replaceChildren();for(const c of list){const option=node("option",c.case_id+" — "+(reviews[c.case_id]?.decision||"pending"));option.value=c.case_id;$("caseList").append(option)}
+ const i=list.findIndex(c=>c.case_id===chosen);$("prev").disabled=i<=0;$("next").disabled=i<0||i>=list.length-1;$("caseList").disabled=i<0;
+ $("export").disabled=!$("reviewer").value.trim()||!count;
+ const pane=$("case");pane.replaceChildren();$("verdict").hidden=i<0;$("done").hidden=i>=0;if(i<0)return;
+ $("caseList").value=chosen;const c=byId.get(chosen);
+ pane.append(node("h2",c.case_id));for(const t of [c.language,c.register,c.initial_category.replaceAll("_"," "),c.turns.length+" turns"])pane.append(node("span",t,"tag"));
+ for(const t of c.turns){
+   const block=node("article",undefined,"turn");const head=node("div",undefined,"turnhead");head.append(node("h3","Turn "+t.turn_index+" · "+t.role));
+   head.append(node("span",t.expected_action,"action "+(t.expected_action==="READY"?"ready":t.expected_action==="REVIEW_REQUIRED"?"review":"")));block.append(head);
+   const input=node("div",undefined,"inputtext");input.dir="auto";const chars=Array.from(t.text);let end=0;
+   for(const s of t.gold_spans){input.append(document.createTextNode(chars.slice(end,s.start).join("")));const m=node("mark",chars.slice(s.start,s.end).join(""));m.title=s.label+" · "+s.entity_id;input.append(m);end=s.end}
+   input.append(document.createTextNode(chars.slice(end).join("")));block.append(input);
+   if(!t.gold_spans.length)block.append(node("p","No target identifiers","muted"));
+   for(const s of t.gold_spans){const line=node("div",undefined,"entity");line.append(node("strong",s.label+" · "+s.entity_id),node("span",s.text));line.lastChild.dir="auto";block.append(line)}
+   const fields=node("dl",undefined,"kv");for(const [key,value] of Object.entries(t.gold_fields_with_evidence)){
+     append(fields,key.replaceAll("_"," "),value.value+" (turn "+value.source_turn+") — "+value.evidence);
+   }
+   append(fields,"Missing details",(t.missing_fields||[]).join(", "));
+   append(fields,"Allowed questions",(t.allowed_clarification_fields||[]).join(", "));
+   append(fields,"Restore entity IDs",(t.active_restoration_entity_ids||[]).join(", "));
+   if(t.retired_entity_ids.length)append(fields,"Retired entity IDs",t.retired_entity_ids.join(", "));
+   if(t.review_reason)append(fields,"Review reason",t.review_reason);
+   if(t.required_edit)append(fields,"Required edit",t.required_edit);
+   block.append(fields);pane.append(block);
+ }
+ pane.append(node("p","Expected final outcome: "+c.expected_final_outcome,"notice"));
+ $("notes").value=reviews[chosen]?.notes||"";$("decision").textContent=reviews[chosen]?"Recorded: "+reviews[chosen].decision:"Awaiting your decision";
+}
+function move(step){const list=visible(),i=list.findIndex(c=>c.case_id===chosen);if(list[i+step])choose(list[i+step].case_id)}
+function decide(decision){
+ if(!$("reviewer").value.trim()){$("reviewer").focus();$("saveMessage").textContent="Enter your own name first.";return}
+ const notes=$("notes").value.trim();if(decision==="revise"&&!notes){$("notes").focus();$("saveMessage").textContent="Describe what needs revision.";return}
+ const list=visible(),i=list.findIndex(c=>c.case_id===chosen);reviews[chosen]={case_id:chosen,fingerprint:byId.get(chosen).fingerprint,decision,notes,reviewed_at:new Date().toISOString()};
+ const next=list[i+1]?.case_id;if(next)chosen=next;render();
+ $("saveMessage").textContent="Decision recorded in this tab. Export your review to keep it.";
+}
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);$("caseList").onchange=e=>choose(e.target.value);
+$("filter").onchange=render;$("language").onchange=render;$("reviewer").oninput=()=>{$("export").disabled=!$("reviewer").value.trim()||!reviewed()};
+$("accept").onclick=()=>decide("accept");$("revise").onclick=()=>decide("revise");
+$("export").onclick=()=>{
+ const name=$("reviewer").value.trim();if(!name||!reviewed())return;
+ const payload={format:"nlp_gateway_golden_review_v1",dataset_sha256:data.sha256,reviewer:name,records:Object.values(reviews)};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)+"\n"],{type:"application/json"}));
+ const a=node("a");a.href=url;a.download="golden_review_"+name.replace(/[^a-zA-Z0-9\u0600-\u06FF]+/g,"_")+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$("importButton").onclick=()=>$("importFile").click();
+$("importFile").onchange=async e=>{
+ try{const file=e.target.files[0];if(!file)return;const saved=JSON.parse(await file.text());
+  if(saved.dataset_sha256!==data.sha256||saved.format!=="nlp_gateway_golden_review_v1"||typeof saved.reviewer!=="string"||!saved.reviewer.trim()||!Array.isArray(saved.records))throw Error("Choose a review for this exact benchmark.");
+  const items={};for(const r of saved.records){const c=byId.get(r.case_id);if(!c||c.fingerprint!==r.fingerprint||!["accept","revise"].includes(r.decision)||typeof r.notes!=="string"||items[r.case_id])throw Error("The review has an invalid case record.");items[r.case_id]=r;}
+  if(reviewed()&&!confirm("Replace the decisions currently in this tab?"))return;
+  reviews=items;$("reviewer").value=saved.reviewer;chosen=data.cases.find(c=>!reviews[c.case_id])?.case_id||data.cases[0].case_id;render();$("saveMessage").textContent="Imported "+reviewed()+" decisions.";
+ }catch(error){$("saveMessage").textContent=error.message;}
+ e.target.value="";
+};
+render();
+</script>
+</body>
+</html>
