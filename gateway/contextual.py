@@ -81,6 +81,14 @@ class FormatError(ValidationError):
     """The local prediction could not be parsed as the required JSON."""
 
 
+class InterpretationError(ValidationError):
+    """Slot interpretation failed after the detector produced valid spans."""
+
+    def __init__(self, message, spans):
+        self.spans = spans
+        super().__init__(message)
+
+
 def _unique_keys(pairs):
     result = {}
     for key, value in pairs:
@@ -205,8 +213,9 @@ def candidate_spans(text, known_values=()):
 class ContextualAnalyzer:
     """Combines literal email rules and source-grounded contextual spans."""
 
-    def __init__(self, generate):
+    def __init__(self, generate, detector=None):
         self.generate = generate
+        self.detector = detector
 
     def detect(self, text, known_values=()):
         rules = candidate_spans(text, known_values)
@@ -224,7 +233,15 @@ class ContextualAnalyzer:
         return merge_spans(text, rules, model_spans)
 
     def __call__(self, role, text, language, thread):
-        spans = self.detect(text, thread.vault.by_value)
+        finder = self.detector if self.detector is not None else self.detect
+        spans = validate_spans(text, tuple(finder(text, thread.vault.by_value)))
+        try:
+            return self.interpret(role, text, language, thread, spans)
+        except ValidationError as exc:
+            raise InterpretationError(str(exc), spans) from exc
+
+    def interpret(self, role, text, language, thread, spans):
+        """The same local slot interpreter serves all detector comparisons."""
         context = {
             "role": role,
             "language": language,

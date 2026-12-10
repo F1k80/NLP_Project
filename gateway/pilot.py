@@ -1,7 +1,8 @@
 """Deterministic local preview for fictional tickets."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import re
+from time import perf_counter
 
 from .core import Action, Decision, FieldUpdate, Span, Thread, Turn, ValidationError
 
@@ -204,12 +205,22 @@ class Preview:
     masked_message: str | None = None
     protected_reply: str | None = None
     restored: dict[str, str] | None = None
+    spans: tuple[Span, ...] = ()
+    draft_request: dict | None = None
+    draft_response: dict | None = None
+    draft_attempted: bool = False
+    external_attempted: bool = False
+    local_seconds: float = 0.0
+    draft_seconds: float = 0.0
+    failure_stage: str | None = None
+    failure_code: str | None = None
+    usage: dict | None = None
 
 
 class TicketPreview:
     """Applies one message at a time with all data held in session memory."""
 
-    def __init__(self, analyzer=resolve_turn, token_counter=None):
+    def __init__(self, analyzer=resolve_turn, token_counter=None, *, backend=None, policy_path=None):
         self.analyzer = analyzer
         self.thread = (
             Thread(token_counter, max_tokens=512)
@@ -217,28 +228,74 @@ class TicketPreview:
             else Thread(lambda text: len(text.encode("utf-8")), max_tokens=2048)
         )
         self.style = "standard"
+        self.backend = backend
+        self.policy_path = policy_path
 
     def submit(self, role, text, language):
+        started = perf_counter()
+        output = self._submit(role, text, language)
+        return replace(output, local_seconds=max(0.0, perf_counter() - started - output.draft_seconds))
+
+    def _submit(self, role, text, language):
+        from .drafting import guard_input, prepare_protected_request, validate_protected_response
+
         if self.thread.review_locked:
-            return Preview(Decision(Action.REVIEW_REQUIRED, reason="Start a new ticket after review"))
+            return Preview(Decision(Action.REVIEW_REQUIRED, reason="Start a new ticket after review"), failure_stage="locked")
         try:
             self.thread.check_input(role, text, language)
+            guard_input(text)
+        except ValidationError as exc:
+            return Preview(self.thread.flag_review(str(exc)), failure_stage="input")
+        try:
             turn, style = self.analyzer(role, text, language, self.thread)
         except ValidationError as exc:
-            return Preview(self.thread.flag_review(str(exc)))
+            observed_spans = getattr(exc, "spans", None)
+            return Preview(self.thread.flag_review(str(exc)), spans=observed_spans or (),
+                           failure_stage="slot" if observed_spans is not None else "analysis")
         if style and self.thread.latest_action != Action.READY:
             turn = Turn(role, text, turn.spans, ambiguous=True, language=language)
         decision = self.thread.apply(turn)
         if decision.action == Action.REVIEW_REQUIRED:
-            return Preview(decision)
+            return Preview(decision, spans=turn.spans, failure_stage="state")
         masked = self.thread.history[-1]["content"]
         if decision.action == Action.NEED_INFO:
-            return Preview(decision, masked)
+            return Preview(decision, masked, spans=turn.spans)
         if style:
             self.style = style
-        response = draft_response(decision.protected_payload, "ar" if language == "ar" else "en", self.style)
+        # The original local-only demonstration never sends a request.
+        if self.backend is None:
+            response = draft_response(decision.protected_payload, "ar" if language == "ar" else "en", self.style)
+            try:
+                restored = self.thread.restore(response)
+            except ValidationError as exc:
+                return Preview(self.thread.flag_review(str(exc)), masked, spans=turn.spans, failure_stage="restoration")
+            return Preview(decision, masked, response["reply"], restored, spans=turn.spans,
+                           draft_response=response, draft_attempted=True)
+
+        # Only the validated protected request is visible to the backend.
         try:
-            restored = self.thread.restore(response)
+            request = prepare_protected_request(self.thread, decision.protected_payload, language,
+                                                self.style, policy_path=self.policy_path)
         except ValidationError as exc:
-            return Preview(self.thread.flag_review(str(exc)), masked)
-        return Preview(decision, masked, response["reply"], restored)
+            return Preview(self.thread.flag_review(str(exc)), masked, spans=turn.spans, failure_stage="egress")
+        attempt_before = self.backend.invocations
+        started = perf_counter()
+        try:
+            response = self.backend(request)
+        except ValidationError as exc:
+            return Preview(self.thread.flag_review(str(exc)), masked, spans=turn.spans,
+                           draft_request=request, draft_attempted=True,
+                           external_attempted=self.backend.is_external and self.backend.invocations > attempt_before,
+                           draft_seconds=perf_counter() - started, failure_stage="endpoint",
+                           failure_code=getattr(exc, "code", "BACKEND_ERROR"), usage=dict(self.backend.last_usage))
+        elapsed = perf_counter() - started
+        external = self.backend.is_external and self.backend.invocations > attempt_before
+        try:
+            restored = validate_protected_response(self.thread, response, request)
+        except ValidationError as exc:
+            return Preview(self.thread.flag_review(str(exc)), masked, spans=turn.spans,
+                           draft_request=request, draft_attempted=True, external_attempted=external,
+                           draft_seconds=elapsed, failure_stage="restoration", usage=dict(self.backend.last_usage))
+        return Preview(decision, masked, response["reply"], restored, spans=turn.spans,
+                       draft_request=request, draft_response=response, draft_attempted=True,
+                       external_attempted=external, draft_seconds=elapsed, usage=dict(self.backend.last_usage))
