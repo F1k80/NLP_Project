@@ -6,7 +6,7 @@ import sys
 
 PROJECT = Path(__file__).resolve().parents[1]
 COMMON = (
-    "gateway/__init__.py", "gateway/core.py", "gateway/pilot.py", "gateway/contextual.py",
+    "gateway/__init__.py", "gateway/core.py", "gateway/pilot.py", "gateway/contextual.py", "gateway/drafting.py",
     "gateway/adapter.py", "gateway/data_sources.py", "gateway/training_data.py", "data/readiness_dev.json",
     "prepare_training.py",
 )
