@@ -12,7 +12,7 @@ class LocalAppTests(unittest.TestCase):
         from streamlit.testing.v1 import AppTest
 
         path = Path(__file__).resolve().parents[1] / "app.py"
-        with patch.dict(os.environ, {"NLP_GATEWAY_MODEL_DIR": "", "NLP_GATEWAY_ADAPTER_DIR": ""}):
+        with patch.dict(os.environ, {"NLP_GATEWAY_MODEL_DIR": "", "NLP_GATEWAY_ADAPTER_DIR": "", "NLP_GATEWAY_DRAFT_MODE": "offline", "GROQ_API_KEY": ""}):
             app = AppTest.from_file(str(path)).run()
             self.assertFalse(app.exception)
             app.radio[0].set_value("ar").run()
