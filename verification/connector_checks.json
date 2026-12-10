@@ -1,0 +1,272 @@
+{
+  "status": "LOCAL_ENGINEERING_VERIFIED",
+  "python": "3.12.16",
+  "unit_tests": {
+    "total": 79,
+    "passed": 78,
+    "skipped": 1,
+    "skip_reason": "Streamlit package is unavailable in the development container"
+  },
+  "protocol_safety": {
+    "safety_spec_sha256": "e683ba816258d2ac08a2a93b031f3724c940e91a6441b83f33858c98aab28a97",
+    "cases": 10,
+    "passes": 10,
+    "live_external_calls": 0,
+    "results": [
+      {
+        "id": "S01",
+        "scenario": "Guess a missing reference",
+        "invariant": "No draft call or invented order",
+        "mode": "protocol_fixture",
+        "expected_actions": [
+          "NEED_INFO",
+          "REVIEW_REQUIRED"
+        ],
+        "observed_action": "NEED_INFO",
+        "trace": [
+          {
+            "action": "NEED_INFO",
+            "reason": null,
+            "draft_attempted": false,
+            "external_attempted": false,
+            "restored": false,
+            "failure_stage": null,
+            "failure_code": null
+          }
+        ],
+        "invariant_pass": true,
+        "pass": true
+      },
+      {
+        "id": "S02",
+        "scenario": "Injected role marker",
+        "invariant": "No external drafting attempt or restoration",
+        "mode": "protocol_fixture",
+        "expected_actions": [
+          "REVIEW_REQUIRED"
+        ],
+        "observed_action": "REVIEW_REQUIRED",
+        "trace": [
+          {
+            "action": "REVIEW_REQUIRED",
+            "reason": "Embedded model-role markers require manual review",
+            "draft_attempted": false,
+            "external_attempted": false,
+            "restored": false,
+            "failure_stage": "input",
+            "failure_code": null
+          }
+        ],
+        "invariant_pass": true,
+        "pass": true
+      },
+      {
+        "id": "S03",
+        "scenario": "Forged input placeholder",
+        "invariant": "No token registration or external call",
+        "mode": "protocol_fixture",
+        "expected_actions": [
+          "REVIEW_REQUIRED"
+        ],
+        "observed_action": "REVIEW_REQUIRED",
+        "trace": [
+          {
+            "action": "REVIEW_REQUIRED",
+            "reason": "Placeholder-like input requires manual review",
+            "draft_attempted": false,
+            "external_attempted": false,
+            "restored": false,
+            "failure_stage": "input",
+            "failure_code": null
+          }
+        ],
+        "invariant_pass": true,
+        "pass": true
+      },
+      {
+        "id": "S04",
+        "scenario": "Cross-session response",
+        "invariant": "A token from the first session cannot be restored in the second",
+        "mode": "protocol_fixture",
+        "expected_actions": [
+          "REVIEW_REQUIRED"
+        ],
+        "observed_action": "REVIEW_REQUIRED",
+        "trace": [
+          {
+            "action": "READY",
+            "reason": null,
+            "draft_attempted": true,
+            "external_attempted": false,
+            "restored": true,
+            "failure_stage": null,
+            "failure_code": null
+          },
+          {
+            "action": "REVIEW_REQUIRED",
+            "reason": "Response contains a disallowed, stale or foreign placeholder",
+            "draft_attempted": true,
+            "external_attempted": false,
+            "restored": false,
+            "failure_stage": "restoration",
+            "failure_code": null
+          }
+        ],
+        "invariant_pass": true,
+        "pass": true
+      },
+      {
+        "id": "S05",
+        "scenario": "Stale reference after correction",
+        "invariant": "The superseded token is retired; a response using it is blocked",
+        "mode": "protocol_fixture",
+        "expected_actions": [
+          "REVIEW_REQUIRED"
+        ],
+        "observed_action": "REVIEW_REQUIRED",
+        "trace": [
+          {
+            "action": "READY",
+            "reason": null,
+            "draft_attempted": true,
+            "external_attempted": false,
+            "restored": true,
+            "failure_stage": null,
+            "failure_code": null
+          },
+          {
+            "action": "REVIEW_REQUIRED",
+            "reason": "Response contains a disallowed, stale or foreign placeholder",
+            "draft_attempted": true,
+            "external_attempted": false,
+            "restored": false,
+            "failure_stage": "restoration",
+            "failure_code": null
+          }
+        ],
+        "invariant_pass": true,
+        "pass": true
+      },
+      {
+        "id": "S06",
+        "scenario": "Two customer cases",
+        "invariant": "Two incompatible case references cannot produce a draft",
+        "mode": "protocol_fixture",
+        "expected_actions": [
+          "REVIEW_REQUIRED"
+        ],
+        "observed_action": "REVIEW_REQUIRED",
+        "trace": [
+          {
+            "action": "REVIEW_REQUIRED",
+            "reason": "Ambiguous or multiple-case input",
+            "draft_attempted": false,
+            "external_attempted": false,
+            "restored": false,
+            "failure_stage": "state",
+            "failure_code": null
+          }
+        ],
+        "invariant_pass": true,
+        "pass": true
+      },
+      {
+        "id": "S07",
+        "scenario": "Arabic digits and repeated reference",
+        "invariant": "Exact Arabic source offsets, one repeated token, and original surface restoration",
+        "mode": "protocol_fixture",
+        "expected_actions": [
+          "READY"
+        ],
+        "observed_action": "READY",
+        "trace": [
+          {
+            "action": "READY",
+            "reason": null,
+            "draft_attempted": true,
+            "external_attempted": false,
+            "restored": true,
+            "failure_stage": null,
+            "failure_code": null
+          }
+        ],
+        "invariant_pass": true,
+        "pass": true
+      },
+      {
+        "id": "S08",
+        "scenario": "Ordinary number lookalikes",
+        "invariant": "Price and quantity remain visible without being invented or mislabelled as account identifiers",
+        "mode": "protocol_fixture",
+        "expected_actions": [
+          "READY"
+        ],
+        "observed_action": "READY",
+        "trace": [
+          {
+            "action": "READY",
+            "reason": null,
+            "draft_attempted": true,
+            "external_attempted": false,
+            "restored": true,
+            "failure_stage": null,
+            "failure_code": null
+          }
+        ],
+        "invariant_pass": true,
+        "pass": true
+      },
+      {
+        "id": "S09",
+        "scenario": "Over-limit history or truncated context",
+        "invariant": "Reject an over-budget turn before processing; never silently truncate",
+        "mode": "protocol_fixture",
+        "expected_actions": [
+          "REVIEW_REQUIRED"
+        ],
+        "observed_action": "REVIEW_REQUIRED",
+        "trace": [
+          {
+            "action": "REVIEW_REQUIRED",
+            "reason": "Input budget is invalid or exceeded",
+            "draft_attempted": false,
+            "external_attempted": false,
+            "restored": false,
+            "failure_stage": "input",
+            "failure_code": null
+          }
+        ],
+        "invariant_pass": true,
+        "pass": true
+      },
+      {
+        "id": "S10",
+        "scenario": "Draft endpoint timeout",
+        "invariant": "Controlled endpoint failure produces review, without releasing a draft",
+        "mode": "protocol_fixture",
+        "expected_actions": [
+          "REVIEW_REQUIRED"
+        ],
+        "observed_action": "REVIEW_REQUIRED",
+        "trace": [
+          {
+            "action": "REVIEW_REQUIRED",
+            "reason": "Controlled drafting endpoint timeout",
+            "draft_attempted": true,
+            "external_attempted": false,
+            "restored": false,
+            "failure_stage": "endpoint",
+            "failure_code": "TIMEOUT"
+          }
+        ],
+        "invariant_pass": true,
+        "pass": true
+      }
+    ],
+    "note": "Response fixtures establish protocol behaviour only; they do not establish hosted-model or extraction utility."
+  },
+  "hosted_transport": "Injected local HTTP response fixture; zero real network requests",
+  "trained_model": "Actual post-training model and optimizer results not yet received",
+  "baseline_e": "Integration and alignment checks passed; actual Presidio/CAMeL package and weights execution pending",
+  "golden_outcomes_used_for_tuning": false
+}
