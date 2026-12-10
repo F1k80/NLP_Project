@@ -1,0 +1,30 @@
+{
+  "benchmark_commit": "33024cc22163da82ff46c7d0c9544bbb344e81a4",
+  "golden_sha256": "44736f1b6f237ce422cb66c0d5ac8f051d7fa8811185eef8de33f02dd6103281",
+  "conditions": {
+    "A": "base current-turn extractor",
+    "B": "adapted current-turn extractor",
+    "C": "adapted hybrid gateway",
+    "D": "base hybrid gateway",
+    "E": "Presidio English spaCy plus Arabic CAMeL NER and domain rules",
+    "F": "rules-only detector",
+    "O": "optional diagnostic gold-span oracle; never a deployable baseline"
+  },
+  "local_model": "Qwen/Qwen3-1.7B",
+  "shared_slot_interpreter": "fixed base model, adapter disabled",
+  "hosted_drafting": {
+    "provider": "GroqCloud",
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0.1,
+    "reasoning_effort": "none",
+    "max_completion_tokens": 512,
+    "response_format": "strict JSON schema",
+    "free_tier_pacing_tokens_per_minute": 7000,
+    "free_tier_soft_run_token_budget": 170000
+  },
+  "evaluation_units": "100 independent cases; all 180 turns; complete cases as paired units",
+  "semantic_review": "Two independent blinded reviewers; actual adjudication required for disagreements",
+  "safety_cases": "config/safety_cases.json",
+  "status": "IMPLEMENTED; LIVE QUALITY AND MODEL TRAINING RESULTS PENDING",
+  "safety_spec_sha256": "e683ba816258d2ac08a2a93b031f3724c940e91a6441b83f33858c98aab28a97"
+}
