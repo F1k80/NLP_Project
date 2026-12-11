@@ -30,7 +30,7 @@ Only a protected request may cross the optional drafting boundary. The request c
 
 ## Verified benchmark and current status
 
-The 100-case benchmark (180 messages) was reviewed by one team member, with 11 requested corrections applied and confirmed. The second independent reviewer remains pending. The team elected to continue with the completed primary review; the original two-review-before-training plan therefore has a documented timing deviation.
+The 100-case benchmark (180 messages) was primary-reviewed, with 11 requested corrections applied and confirmed before the benchmark freeze on 10 December. On 11 December, the group leader confirmed that a second team member personally checked all 100 original cases while viewing the primary review and agreed with its decisions. This is a consensus review, not independent blinded agreement. The 89 unchanged case fingerprints carry forward; the 11 corrected cases await second-person reconfirmation. The original two-independent-reviews-before-training plan retains a documented methodological and timing deviation. See the [post-freeze review status](verification/second_review_status.json).
 
 - [Fixed pre-training benchmark and scoring commit](https://github.com/F1k80/NLP_Project/commit/33024cc22163da82ff46c7d0c9544bbb344e81a4)
 - [Exact checksum and date receipt](verification/freeze_receipt.json)
