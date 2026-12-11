@@ -28,5 +28,9 @@
   "upstream_reference": "https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/utils/import_utils.py",
   "resolution": "Install the same pins before any worker; prepare in a separate process when needed; train in a fresh worker without package changes; check actual NF4 CUDA forward and finite input gradients before model loading. No optimizer update or benchmark scoring is performed by the runtime probe.",
   "experiment_changes": "None: frozen labels, source/data preparation, base revision, training hyperparameters and evaluation definitions remain unchanged.",
-  "gpu_retry_status": "PENDING"
+  "gpu_retry_status": "PASSED",
+  "retry_optimizer_steps": 243,
+  "retry_adapter_sha256": "761dc90072c76aba7068e35851f3fc6126a041fa19b57530208dd4c4ec7b0492",
+  "retry_same_corpus": true,
+  "retry_receipt": "verification/verified_training_evidence.json"
 }

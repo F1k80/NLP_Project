@@ -1,0 +1,301 @@
+{
+  "status": "VERIFIED_TRAINING_AND_EXTRACTION",
+  "source_archive": "nlp_gateway_training_20261211T103208Z_de7b14.zip",
+  "archive_sha256": "30dc3c118b621fa8a0b9d9659e7b94bfd55bf2550810c8f16d61d026af4d76b6",
+  "adapter_sha256": "761dc90072c76aba7068e35851f3fc6126a041fa19b57530208dd4c4ec7b0492",
+  "training_steps": 243,
+  "frozen_commit": "33024cc22163da82ff46c7d0c9544bbb344e81a4",
+  "frozen_files_verified": 7,
+  "corpus_sha256": "6c3da82898efa05b07ff5d2cced9be5afd762e208322114e96dfa53208817b22",
+  "same_corpus_as_blocked_attempt": true,
+  "trace_recomputation": "ALL 100 cases x both conditions; all 180 turns per condition",
+  "adapter_tensor_count": 392,
+  "finite_adapter_parameters": 17432576,
+  "nonzero_lora_b_matrices": 196,
+  "training_log_entries": 26,
+  "all_logged_gradients_finite": true,
+  "runtime_probe": {
+    "status": "PASSED",
+    "optimizer_updates": 0,
+    "packages": {
+      "transformers": "4.57.1",
+      "accelerate": "1.11.0",
+      "datasets": "4.3.0",
+      "peft": "0.17.1",
+      "bitsandbytes": "0.50.2",
+      "lm-format-enforcer": "0.11.3"
+    },
+    "torch": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "transformers_bnb_available": true,
+    "device": "Tesla T4",
+    "nf4_forward_finite": true,
+    "nf4_input_gradient_finite": true
+  },
+  "corpus": {
+    "unique_items": 2237,
+    "training_items": 1937,
+    "development_items": 300,
+    "training_views": 3874,
+    "item_counts": {
+      "dev/ar": 140,
+      "dev/en": 140,
+      "dev/mixed": 20,
+      "train/ar": 877,
+      "train/en": 880,
+      "train/mixed": 180
+    },
+    "entity_counts": {
+      "dev/ADDRESS": 130,
+      "dev/CASE_REF": 42,
+      "dev/EMAIL": 53,
+      "dev/FINANCIAL_ID": 84,
+      "dev/PERSON": 217,
+      "dev/PHONE": 92,
+      "train/ADDRESS": 694,
+      "train/CASE_REF": 378,
+      "train/EMAIL": 385,
+      "train/FINANCIAL_ID": 411,
+      "train/PERSON": 1182,
+      "train/PHONE": 517
+    }
+  },
+  "training_config": {
+    "base_model": "Qwen/Qwen3-1.7B",
+    "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "rank": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "quantization": "NF4",
+    "sequence_length": 1536,
+    "epochs": 1,
+    "learning_rate": 0.0002,
+    "batch_size": 2,
+    "gradient_accumulation": 8,
+    "seed": 20261210,
+    "precision": "fp16",
+    "trainable_parameters": 17432576
+  },
+  "train_metrics": {
+    "train_runtime": 2188.6264,
+    "train_samples_per_second": 1.77,
+    "train_steps_per_second": 0.111,
+    "total_flos": 1.40367069978624e+16,
+    "train_loss": 0.04333374333479768,
+    "epoch": 1.0
+  },
+  "validation_metrics": {
+    "eval_loss": 0.03493721783161163,
+    "eval_runtime": 89.3051,
+    "eval_samples_per_second": 6.719,
+    "eval_steps_per_second": 3.359,
+    "epoch": 1.0,
+    "step": 243
+  },
+  "peak_allocated_gib": 7.918,
+  "training_wall_seconds": 2246.87,
+  "extraction_seconds": 1424.34,
+  "extraction_comparison": {
+    "method": "Identical pinned base weights, evaluation prompt, decoding and cases; only the adapter changes",
+    "A_base": {
+      "cases": 100,
+      "turns": 180,
+      "valid_outputs": 82,
+      "exact_turns": 45,
+      "strict_extraction_passes": 8,
+      "micro": {
+        "tp": 86,
+        "fp": 45,
+        "fn": 230,
+        "precision": 0.6564885496183206,
+        "recall": 0.2721518987341772,
+        "f1": 0.38478747203579416
+      },
+      "macro_f1": 0.361677290936775,
+      "by_label": {
+        "ADDRESS": {
+          "tp": 8,
+          "fp": 6,
+          "fn": 32,
+          "precision": 0.5714285714285714,
+          "recall": 0.2,
+          "f1": 0.2962962962962963
+        },
+        "CASE_REF": {
+          "tp": 40,
+          "fp": 10,
+          "fn": 68,
+          "precision": 0.8,
+          "recall": 0.37037037037037035,
+          "f1": 0.5063291139240507
+        },
+        "EMAIL": {
+          "tp": 10,
+          "fp": 4,
+          "fn": 35,
+          "precision": 0.7142857142857143,
+          "recall": 0.2222222222222222,
+          "f1": 0.3389830508474576
+        },
+        "FINANCIAL_ID": {
+          "tp": 7,
+          "fp": 0,
+          "fn": 28,
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333
+        },
+        "PERSON": {
+          "tp": 8,
+          "fp": 25,
+          "fn": 41,
+          "precision": 0.24242424242424243,
+          "recall": 0.16326530612244897,
+          "f1": 0.1951219512195122
+        },
+        "PHONE": {
+          "tp": 13,
+          "fp": 0,
+          "fn": 26,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        }
+      },
+      "by_language": {
+        "ar": {
+          "tp": 28,
+          "fp": 16,
+          "fn": 102,
+          "precision": 0.6363636363636364,
+          "recall": 0.2153846153846154,
+          "f1": 0.3218390804597701
+        },
+        "en": {
+          "tp": 42,
+          "fp": 14,
+          "fn": 90,
+          "precision": 0.75,
+          "recall": 0.3181818181818182,
+          "f1": 0.44680851063829785
+        },
+        "mixed": {
+          "tp": 16,
+          "fp": 15,
+          "fn": 38,
+          "precision": 0.5161290322580645,
+          "recall": 0.2962962962962963,
+          "f1": 0.3764705882352941
+        }
+      }
+    },
+    "B_adapted": {
+      "cases": 100,
+      "turns": 180,
+      "valid_outputs": 145,
+      "exact_turns": 82,
+      "strict_extraction_passes": 28,
+      "micro": {
+        "tp": 185,
+        "fp": 66,
+        "fn": 131,
+        "precision": 0.7370517928286853,
+        "recall": 0.5854430379746836,
+        "f1": 0.6525573192239859
+      },
+      "macro_f1": 0.6451856714136884,
+      "by_label": {
+        "ADDRESS": {
+          "tp": 19,
+          "fp": 25,
+          "fn": 21,
+          "precision": 0.4318181818181818,
+          "recall": 0.475,
+          "f1": 0.4523809523809524
+        },
+        "CASE_REF": {
+          "tp": 66,
+          "fp": 13,
+          "fn": 42,
+          "precision": 0.8354430379746836,
+          "recall": 0.6111111111111112,
+          "f1": 0.7058823529411765
+        },
+        "EMAIL": {
+          "tp": 31,
+          "fp": 2,
+          "fn": 14,
+          "precision": 0.9393939393939394,
+          "recall": 0.6888888888888889,
+          "f1": 0.7948717948717948
+        },
+        "FINANCIAL_ID": {
+          "tp": 16,
+          "fp": 5,
+          "fn": 19,
+          "precision": 0.7619047619047619,
+          "recall": 0.45714285714285713,
+          "f1": 0.5714285714285714
+        },
+        "PERSON": {
+          "tp": 28,
+          "fp": 20,
+          "fn": 21,
+          "precision": 0.5833333333333334,
+          "recall": 0.5714285714285714,
+          "f1": 0.5773195876288659
+        },
+        "PHONE": {
+          "tp": 25,
+          "fp": 1,
+          "fn": 14,
+          "precision": 0.9615384615384616,
+          "recall": 0.6410256410256411,
+          "f1": 0.7692307692307693
+        }
+      },
+      "by_language": {
+        "ar": {
+          "tp": 38,
+          "fp": 29,
+          "fn": 92,
+          "precision": 0.5671641791044776,
+          "recall": 0.2923076923076923,
+          "f1": 0.38578680203045684
+        },
+        "en": {
+          "tp": 117,
+          "fp": 24,
+          "fn": 15,
+          "precision": 0.8297872340425532,
+          "recall": 0.8863636363636364,
+          "f1": 0.8571428571428571
+        },
+        "mixed": {
+          "tp": 30,
+          "fp": 13,
+          "fn": 24,
+          "precision": 0.6976744186046512,
+          "recall": 0.5555555555555556,
+          "f1": 0.6185567010309279
+        }
+      }
+    },
+    "paired": {
+      "cases": 100,
+      "wrong_to_right": 23,
+      "right_to_wrong": 3,
+      "paired_difference": 0.2,
+      "case_bootstrap_95_interval": [
+        0.11,
+        0.3
+      ],
+      "bootstrap_draws": 2000,
+      "seed": 20261210
+    }
+  },
+  "notes": [
+    "Only aggregate results; no original raw training samples, model outputs or reviewer identities included.",
+    "Extractor comparison is not complete gateway evaluation. No further tuning on frozen test labels."
+  ]
+}
