@@ -1,5 +1,5 @@
 {
-  "status": "SECOND_PERSON_REVIEW_RECEIVED_RECONFIRMATION_PENDING",
+  "status": "TWO_PERSON_CONSENSUS_REVIEW_RESOLVED",
   "intake_date": "2026-12-11",
   "review_method": "Two-person consensus review. The second team member personally checked the original cases while viewing the completed primary review and agreed with its decisions, as confirmed by the group leader.",
   "original_benchmark_sha256": "1c6b592b52c11257422f76f6ffaff586665990c69c088185ac66f303c246f2f0",
@@ -13,10 +13,10 @@
   },
   "primary_frozen_cases_accepted": 100,
   "second_person_frozen_cases_accepted_same_fingerprint": 89,
-  "second_person_revised_cases_pending_reconfirmation": 11,
+  "second_person_revised_cases_pending_reconfirmation": 0,
   "independent_blinded_agreement": null,
   "agreement_note": "The two exports share prior review state. The count of matching decisions is descriptive consensus, not an independent inter-rater agreement statistic.",
-  "freeze_timing_note": "The primary review was completed and committed before training. The second review is recorded after the freeze. The original frozen annotation and scoring artifacts remain unchanged.",
+  "freeze_timing_note": "The primary review was completed and committed before training. The second-person consensus review and its adjudication were recorded after the freeze. The original frozen annotation and scoring artifacts remain unchanged. This is a departure from the proposed two independent reviews before training.",
   "cases": [
     {
       "case_id": "eval-msa-01",
@@ -34,7 +34,7 @@
       "case_id": "eval-msa-03",
       "frozen_fingerprint": "eb84a073841bb731e7e6186a65c6800aae500d81d33e980c6f829a8edc5ebfe2",
       "reviewer_r1": "accept",
-      "reviewer_r2": "reconfirmation_required"
+      "reviewer_r2": "consensus_adjudicated_original_correction"
     },
     {
       "case_id": "eval-msa-04",
@@ -106,7 +106,7 @@
       "case_id": "eval-msa-15",
       "frozen_fingerprint": "9b675e88391926037c3ea753a4edfa2e987578f0ee4025fa1498d0a942c3c6da",
       "reviewer_r1": "accept",
-      "reviewer_r2": "reconfirmation_required"
+      "reviewer_r2": "consensus_adjudicated_original_correction"
     },
     {
       "case_id": "eval-msa-16",
@@ -124,7 +124,7 @@
       "case_id": "eval-msa-18",
       "frozen_fingerprint": "017ef9dd168cf492b051925f4ff57ea03988be77703bbf153ce3a0d379172681",
       "reviewer_r1": "accept",
-      "reviewer_r2": "reconfirmation_required"
+      "reviewer_r2": "consensus_adjudicated_original_correction"
     },
     {
       "case_id": "eval-msa-19",
@@ -202,7 +202,7 @@
       "case_id": "eval-saudi-11",
       "frozen_fingerprint": "5f08b41fc2ebb79ca24f4fbb6d9dec6aeaf07786b2688e94035a3fc0faea6dfe",
       "reviewer_r1": "accept",
-      "reviewer_r2": "reconfirmation_required"
+      "reviewer_r2": "consensus_adjudicated_original_correction"
     },
     {
       "case_id": "eval-saudi-12",
@@ -274,7 +274,7 @@
       "case_id": "eval-english-03",
       "frozen_fingerprint": "3c51671a1e8a772b1a858b02476c3c93621cb740187fd561d57e88234f208eef",
       "reviewer_r1": "accept",
-      "reviewer_r2": "reconfirmation_required"
+      "reviewer_r2": "consensus_adjudicated_original_correction"
     },
     {
       "case_id": "eval-english-04",
@@ -292,7 +292,7 @@
       "case_id": "eval-english-06",
       "frozen_fingerprint": "d2ff5273576ee08eb42cae569d4a755415b0cae127e8a294168b1eb71c3589f6",
       "reviewer_r1": "accept",
-      "reviewer_r2": "reconfirmation_required"
+      "reviewer_r2": "consensus_adjudicated_original_correction"
     },
     {
       "case_id": "eval-english-07",
@@ -334,7 +334,7 @@
       "case_id": "eval-english-13",
       "frozen_fingerprint": "af50894f669d2e397b3417d4f8a9011ab10bf2ffed6cb2707c3190b7f6b9f1ec",
       "reviewer_r1": "accept",
-      "reviewer_r2": "reconfirmation_required"
+      "reviewer_r2": "consensus_adjudicated_original_correction"
     },
     {
       "case_id": "eval-english-14",
@@ -406,7 +406,7 @@
       "case_id": "eval-english-25",
       "frozen_fingerprint": "681050a8dd89679c91718f9e652c8fc5eb179d476d930c60f95d18298c929b49",
       "reviewer_r1": "accept",
-      "reviewer_r2": "reconfirmation_required"
+      "reviewer_r2": "consensus_adjudicated_original_correction"
     },
     {
       "case_id": "eval-english-26",
@@ -418,7 +418,7 @@
       "case_id": "eval-english-27",
       "frozen_fingerprint": "b842ad5c5c22f87b113826443d256527acfeac167ab0f3179a4a40628c3a936f",
       "reviewer_r1": "accept",
-      "reviewer_r2": "reconfirmation_required"
+      "reviewer_r2": "consensus_adjudicated_original_correction"
     },
     {
       "case_id": "eval-english-28",
@@ -430,13 +430,13 @@
       "case_id": "eval-english-29",
       "frozen_fingerprint": "91e7dd3040eb200412ccc22cdb180d449e0dbb68ad3a72a0ff1ecde637f0a5cb",
       "reviewer_r1": "accept",
-      "reviewer_r2": "reconfirmation_required"
+      "reviewer_r2": "consensus_adjudicated_original_correction"
     },
     {
       "case_id": "eval-english-30",
       "frozen_fingerprint": "2c7d6f51e9c856dd92f69c33cf56395ef018e8757ec1339e5047d7902e445ac4",
       "reviewer_r1": "accept",
-      "reviewer_r2": "reconfirmation_required"
+      "reviewer_r2": "consensus_adjudicated_original_correction"
     },
     {
       "case_id": "eval-english-31",
@@ -618,5 +618,22 @@
       "reviewer_r1": "accept",
       "reviewer_r2": "accept_same_fingerprint"
     }
-  ]
+  ],
+  "closure_date": "2026-12-11",
+  "second_person_revised_cases_consensus_adjudicated": 11,
+  "consensus_reviewed_and_resolved_cases": 100,
+  "final_reconfirmation_source": "The returned current-version workbook contained 11 Revise selections and no additional written notes. The group leader clarified that the selections referred to the same original correction requests made by both reviewers. All eleven requests were already applied and confirmed by the primary reviewer; the exact changes and fingerprints were verified. These eleven cases are resolved by consensus adjudication, not direct second-person Accept entries on the corrected version.",
+  "source_workbook_observed": {
+    "revise": 11,
+    "accept": 0,
+    "additional_notes": 0,
+    "verified_fingerprints": 11
+  },
+  "frozen_files_verified_unchanged": true,
+  "adjudication_checks": {
+    "matching_original_revision_requests": 11,
+    "verified_correction_cases": 11,
+    "unchanged_cases_with_matching_fingerprints": 89,
+    "verification_of_frozen_artifact_sha256": 7
+  }
 }
