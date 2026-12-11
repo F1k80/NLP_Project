@@ -43,3 +43,12 @@ separation check and model-token count still have to pass before training.
 ## Current primary-reviewed version
 
 The primary reviewer requested and confirmed 11 changes. The corrected benchmark preserves all input texts, exact entity spans and action labels. The review protocol records one complete team review before training and a pending second review. Previous reviewer exports remain valid for the 89 unchanged fingerprints. The 11 revised cases require the second reviewer's current-version confirmation. Once the GitHub commit is used to start training, preserve the original annotation revision and record any later revisions as a separate evaluation version.
+
+
+## Post-freeze second-person verification (11 December 2026)
+
+The group leader confirmed that a second team member personally checked the original 100 cases while viewing the completed primary review. Both exports agree on the 89 original accept decisions and 11 requested corrections. This is a consensus review, not independent blinded agreement.
+
+The corrected benchmark was already frozen before training at the recorded commit. The 89 unchanged case fingerprints carry forward the second-person concurrence. The 11 changed fingerprints still require that reviewer to inspect the revised annotations and record a fresh Accept or Revise decision. The private originals are preserved; the public status uses pseudonymous reviewer IDs and excludes private comments.
+
+Use the separately supplied 11-case workbook and `python benchmark/reconfirm_review.py PATH_TO_COMPLETED_WORKBOOK` to validate its original thread text, current annotations, case fingerprints and decisions. Do not overwrite the frozen review log, policy, benchmark or scoring files. Record the reconfirmation as a separate post-freeze receipt. See [the current review status](../verification/second_review_status.json).
