@@ -37,9 +37,9 @@ The 100-case benchmark (180 messages) was primary-reviewed, with 11 requested co
 - [Dataset card](DATA_CARD.md)
 - [Independent review procedure](benchmark/README.md)
 
-The December 10 Kaggle preflight completed all seven stages. Its rank-8 NF4 model had 8,716,288 trainable parameters, finite forward loss and 2.426 GiB allocated GPU memory. The earlier live hybrid detector produced four valid and two exact predictions on six development examples, and both live thread walkthroughs entered review on the first message. The revised constrained detector, actual adapter training and live drafting quality must be measured, not inferred from fixture checks.
+The December 10 Kaggle preflight completed all seven stages. Its rank-8 NF4 model had 8,716,288 trainable parameters, finite forward loss and 2.426 GiB allocated GPU memory. The earlier live hybrid detector produced four valid and two exact predictions on six development examples, and both live thread walkthroughs entered review on the first message. The earlier preflight was development-only. On 11 December the subsequent real rank-16 QLoRA run succeeded: the NF4 CUDA probe passed, all 243 optimizer steps completed, and the exported adapter contains 17,432,576 finite parameters. The frozen extraction traces were recomputed independently from the archived predictions.
 
-The local engineering suite covers the protected drafting boundary, missing-information handling, multi-turn edits, baseline integration and scoring. The ten safety protocol cases have controlled response fixtures. Actual model and hosted-service results remain pending. See `verification/connector_checks.json`.
+The local engineering suite covers the protected drafting boundary, missing-information handling, multi-turn edits, baseline integration and scoring. The ten safety protocol cases have controlled response fixtures. See `verification/connector_checks.json`. A/B extraction measurements are complete; full-system C/D/E/F replay, hosted-service results and blinded draft utility review remain pending.
 
 ## 1. Prepare and train on Kaggle
 
@@ -48,7 +48,20 @@ The local engineering suite covers the protected drafting boundary, missing-info
 3. Training exports a ZIP with measured corpus and separation reports, actual adapter, training log, frozen input bytes and the paired base/adapted extraction evaluation (A/B). Keep this result and the Kaggle checkpoint until submission.
 4. Review the generated data audit. Report human review coverage honestly; automatic structural checks do not constitute independent human checking.
 
-The distributed training notebook retains the pinned pre-integration experiment snapshot. The first attempt on 11 December prepared the corpus and verified the freeze but stopped at NF4 dependency initialization with zero optimizer updates. The revised notebook uses `launch_training.py` to install all pinned packages before launching distinct data-preparation and training workers, reuses an existing valid prepared corpus, and verifies actual NF4 CUDA execution before loading the base model. The frozen benchmark, source revisions, A/B extraction prompt, rank-16 QLoRA configuration and evaluation rules are unchanged. See `verification/training_retry_note.json`. Actual training and A/B results remain pending.
+The distributed training notebook retains the pinned pre-integration experiment snapshot. The first attempt on 11 December prepared the corpus and verified the freeze but stopped at NF4 dependency initialization with zero optimizer updates. The revised notebook uses `launch_training.py` to install all pinned packages before launching distinct data-preparation and training workers, reuses an existing valid prepared corpus, and verifies actual NF4 CUDA execution before loading the base model. The frozen benchmark, source revisions, A/B extraction prompt, rank-16 QLoRA configuration and evaluation rules are unchanged. See `verification/training_retry_note.json`. The corrected run used the exact same prepared corpus, verified all seven frozen artifact hashes, and completed training on the Tesla T4. See the [verified training and extraction evidence](verification/verified_training_evidence.json).
+
+### Measured A/B extraction comparison (100 cases, 180 input turns)
+
+| Metric | Base A | Adapted B |
+| --- | ---: | ---: |
+| Precision | 65.65% | 73.71% |
+| Recall | 27.22% | 58.54% |
+| Micro F1 | 38.48% | 65.26% |
+| Macro F1 | 36.17% | 64.52% |
+| Exact turns | 45/180 | 82/180 |
+| Strict all-turn extraction | 8/100 | 28/100 |
+
+The same base revision, literal extraction prompt, constrained decoder and cases were used with and without the adapter. The paired strict case difference was +20 percentage points (case-bootstrap 95% interval +11 to +30 points; 23 improved and 3 regressed). Arabic micro F1 remained 38.58% after adaptation, compared with 85.71% English and 61.86% mixed-language F1. This is an important privacy limitation; extractor F1 is not equivalent to safe outbound drafting or complete gateway correctness. The final model is fixed for C/D/E/F; the golden outcomes are not used to tune it. The reported training and development losses were 0.04333 and 0.03494. No new optimization is needed for the gateway experiments. To reproduce the archived extraction metrics and finite-adapter checks, run `python verify_training_results.py --training-zip PATH_TO_SUCCESSFUL_ZIP` (optionally supply the earlier blocked run with `--blocked-attempt`).
 
 ## 2. Verify the hosted integration, then evaluate
 
@@ -120,7 +133,7 @@ python -m gateway.safety
 
 ## 4. Prepare the Hugging Face model package
 
-After a successful optimizer run, the helper verifies the archive and builds a public PEFT adapter with a model card populated only by recorded training and A/B measurement evidence:
+The successful optimizer run is now verified. The helper verifies the archive and builds the release PEFT adapter with a model card populated only by recorded training and A/B measurement evidence, normalizes the base-model path to the pinned Hub revision, and excludes raw records and pickle files:
 
 ```powershell
 python publish_adapter.py --training-zip "C:\path\to\nlp_gateway_training_...zip"
