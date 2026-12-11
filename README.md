@@ -48,7 +48,7 @@ The local engineering suite covers the protected drafting boundary, missing-info
 3. Training exports a ZIP with measured corpus and separation reports, actual adapter, training log, frozen input bytes and the paired base/adapted extraction evaluation (A/B). Keep this result and the Kaggle checkpoint until submission.
 4. Review the generated data audit. Report human review coverage honestly; automatic structural checks do not constitute independent human checking.
 
-The distributed training notebook is the pinned pre-integration snapshot. Its A/B extraction prompt, configuration and evaluation rules are unchanged by the later drafting and workflow implementation.
+The distributed training notebook retains the pinned pre-integration experiment snapshot. The first attempt on 11 December prepared the corpus and verified the freeze but stopped at NF4 dependency initialization with zero optimizer updates. The revised notebook uses `launch_training.py` to install all pinned packages before launching distinct data-preparation and training workers, reuses an existing valid prepared corpus, and verifies actual NF4 CUDA execution before loading the base model. The frozen benchmark, source revisions, A/B extraction prompt, rank-16 QLoRA configuration and evaluation rules are unchanged. See `verification/training_retry_note.json`. Actual training and A/B results remain pending.
 
 ## 2. Verify the hosted integration, then evaluate
 

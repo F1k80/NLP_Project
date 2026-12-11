@@ -63,6 +63,53 @@ def install_dependencies(folder):
         raise RuntimeError("Training package installation failed")
 
 
+def probe_quantization_runtime(folder):
+    """Fail early with actual import and NF4 CUDA-kernel evidence (no optimizer)."""
+    probe = {"status": "STARTED", "optimizer_updates": 0}
+    try:
+        versions = {req.split("==", 1)[0]: importlib.metadata.version(req.split("==", 1)[0])
+                    for req in TRAIN_PACKAGES}
+        probe["packages"] = versions
+        expected = dict(req.split("==", 1) for req in TRAIN_PACKAGES)
+        if versions != expected:
+            raise RuntimeError("Training worker requires the exact pinned dependency versions")
+        import torch
+        from transformers.utils import is_bitsandbytes_available
+        probe["torch"] = torch.__version__
+        probe["cuda_version"] = torch.version.cuda
+        probe["transformers_bnb_available"] = bool(is_bitsandbytes_available(check_library_only=True))
+        if not probe["transformers_bnb_available"]:
+            raise RuntimeError("Transformers could not see bitsandbytes on import; run launch_training.py in a fresh process")
+        if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
+            raise RuntimeError("Use a Kaggle GPU session with CUDA_VISIBLE_DEVICES=0")
+        probe["device"] = torch.cuda.get_device_name(0)
+        import bitsandbytes as bnb
+        dtype = torch.bfloat16 if torch.cuda.is_bf16_supported(including_emulation=False) else torch.float16
+        # Verify the CUDA NF4 path and its input gradients, using a tiny synthetic
+        # layer, not training/dev/golden examples. No optimizer step is performed.
+        layer = bnb.nn.Linear4bit(64, 64, bias=False, compute_dtype=dtype,
+                                  compress_statistics=True, quant_type="nf4").to("cuda:0")
+        layer.requires_grad_(False)
+        inputs = torch.ones((2, 64), dtype=dtype, device="cuda:0", requires_grad=True)
+        output = layer(inputs)
+        loss = output.float().square().mean()
+        loss.backward()
+        probe["nf4_forward_finite"] = bool(torch.isfinite(output).all().item())
+        probe["nf4_input_gradient_finite"] = bool(inputs.grad is not None and torch.isfinite(inputs.grad).all().item())
+        if not (probe["nf4_forward_finite"] and probe["nf4_input_gradient_finite"]):
+            raise RuntimeError("NF4 CUDA forward/gradient check failed")
+        del layer, inputs, output, loss
+        torch.cuda.empty_cache()
+        probe["status"] = "PASSED"
+        print("Pinned runtime and NF4 CUDA probe passed.", flush=True)
+    except Exception as exc:
+        probe.update(status="BLOCKED", error=f"{type(exc).__name__}: {exc}"[:1500])
+        raise
+    finally:
+        write_json(folder / "runtime_probe.json", probe)
+    return probe
+
+
 def encoded_partitions(rows, tokenizer):
     split_data = {"train": [], "dev": []}
     for item in rows:
@@ -88,7 +135,7 @@ def collate(features, pad_token_id):
 
 
 def run_training(output_root, data_zip, repository, commit, github_token=None, resume_checkpoint=None,
-                 compare_extraction=True):
+                 compare_extraction=True, *, dependencies_preinstalled=False):
     tag = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid4().hex[:6]
     folder = Path(output_root) / ("nlp_gateway_training_" + tag)
     folder.mkdir(parents=True)
@@ -110,7 +157,12 @@ def run_training(output_root, data_zip, repository, commit, github_token=None, r
         report.update(data_hash=data_hash, separation=separation, corpus=summarize(retained))
         write_json(folder / "separation_report.json", separation)
         write_json(folder / "training_report.json", report)
-        install_dependencies(folder)
+        report["dependency_install_strategy"] = ("pinned-before-fresh-worker" if dependencies_preinstalled
+                                                  else "in-process-legacy-entry")
+        if not dependencies_preinstalled:
+            install_dependencies(folder)
+        report["runtime_probe"] = probe_quantization_runtime(folder)
+        write_json(folder / "training_report.json", report)
 
         import torch
         from datasets import Dataset
