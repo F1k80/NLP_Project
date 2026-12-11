@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-11",
+  "attempt": "first optimizer run",
+  "observed_status": "BLOCKED",
+  "observed_optimizer_steps": 0,
+  "observed_packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "4.57.1",
+    "accelerate": "1.11.0",
+    "datasets": "4.3.0",
+    "peft": "0.17.1",
+    "bitsandbytes": "0.50.2"
+  },
+  "device": "Tesla T4",
+  "original_data_sha256": "6c3da82898efa05b07ff5d2cced9be5afd762e208322114e96dfa53208817b22",
+  "frozen_commit": "33024cc22163da82ff46c7d0c9544bbb344e81a4",
+  "frozen_sha256": "44736f1b6f237ce422cb66c0d5ac8f051d7fa8811185eef8de33f02dd6103281",
+  "verified_corpus": {
+    "unique_items": 2237,
+    "training_items": 1937,
+    "development_items": 300,
+    "training_views": 3874
+  },
+  "development_views": 600,
+  "excluded_near_duplicate_families": 3,
+  "observed_error": "ImportError: Using `bitsandbytes` 4-bit quantization requires the latest version of bitsandbytes: `pip install -U bitsandbytes`",
+  "diagnosis": "The preparation function imported Transformers before the training dependency installation. Transformers 4.57.1 caches bitsandbytes discoverability at import time. Both the observed installed version and prior verified preflight used bitsandbytes 0.50.2; stale cached availability is the likely cause, not a benchmark failure. The new process must still pass a real GPU probe.",
+  "upstream_reference": "https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/utils/import_utils.py",
+  "resolution": "Install the same pins before any worker; prepare in a separate process when needed; train in a fresh worker without package changes; check actual NF4 CUDA forward and finite input gradients before model loading. No optimizer update or benchmark scoring is performed by the runtime probe.",
+  "experiment_changes": "None: frozen labels, source/data preparation, base revision, training hyperparameters and evaluation definitions remain unchanged.",
+  "gpu_retry_status": "PENDING"
+}
