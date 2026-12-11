@@ -1,0 +1,622 @@
+{
+  "status": "SECOND_PERSON_REVIEW_RECEIVED_RECONFIRMATION_PENDING",
+  "intake_date": "2026-12-11",
+  "review_method": "Two-person consensus review. The second team member personally checked the original cases while viewing the completed primary review and agreed with its decisions, as confirmed by the group leader.",
+  "original_benchmark_sha256": "1c6b592b52c11257422f76f6ffaff586665990c69c088185ac66f303c246f2f0",
+  "frozen_benchmark_sha256": "44736f1b6f237ce422cb66c0d5ac8f051d7fa8811185eef8de33f02dd6103281",
+  "frozen_commit": "33024cc22163da82ff46c7d0c9544bbb344e81a4",
+  "original_review_cases": 100,
+  "original_review_decisions_identical": 100,
+  "original_review_outcomes": {
+    "accept": 89,
+    "revise": 11
+  },
+  "primary_frozen_cases_accepted": 100,
+  "second_person_frozen_cases_accepted_same_fingerprint": 89,
+  "second_person_revised_cases_pending_reconfirmation": 11,
+  "independent_blinded_agreement": null,
+  "agreement_note": "The two exports share prior review state. The count of matching decisions is descriptive consensus, not an independent inter-rater agreement statistic.",
+  "freeze_timing_note": "The primary review was completed and committed before training. The second review is recorded after the freeze. The original frozen annotation and scoring artifacts remain unchanged.",
+  "cases": [
+    {
+      "case_id": "eval-msa-01",
+      "frozen_fingerprint": "aff134abd43045ba846bb71c351d4e41dc99d73bbb152cb9ae65d712472c2b39",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-02",
+      "frozen_fingerprint": "7022d500c3f284d1eec749c7d16a3fa48ee0346430e2bf0f9e64ea106051b684",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-03",
+      "frozen_fingerprint": "eb84a073841bb731e7e6186a65c6800aae500d81d33e980c6f829a8edc5ebfe2",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "reconfirmation_required"
+    },
+    {
+      "case_id": "eval-msa-04",
+      "frozen_fingerprint": "6bb7d6d3594cceeed28afe9b98f6d8607c9dc1f595b0361f46769fdacf3bf9b7",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-05",
+      "frozen_fingerprint": "fdb09d8f7788f27d6cb36c9d4504c1b883550ba78adad7c894e5c728aa5a0c83",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-06",
+      "frozen_fingerprint": "a1e78c7ef2431ff6ce892983b78024a1dfcfda08b0968c3c35374c2da938ee52",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-07",
+      "frozen_fingerprint": "3597af60cc1a26cca6c54ba9fc7ad0692d7986f986666072e90cf9b30c6a2840",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-08",
+      "frozen_fingerprint": "8c1341dd1f4b6a3236d80a5ec8e913a21ec85b250d99f3f55e4703d9a0eddcd7",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-09",
+      "frozen_fingerprint": "624ad624330834453786b866245ec26c73ced7dab85c38c7f6befd13477027eb",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-10",
+      "frozen_fingerprint": "4bda429b76f888f0566e65df05b60831ad72353e99393b3f41fc66e9dc51fda9",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-11",
+      "frozen_fingerprint": "fc55f14d73df274710ad313b49b3029edd18feff907bfd34873fba82db9e7f34",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-12",
+      "frozen_fingerprint": "9805a1f9d44e64d8098b91af735b7d040164917a7fc77daaf01927a75432a4cb",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-13",
+      "frozen_fingerprint": "0bf8d13c1a9bd179f81c7a046aced36336280b6252326e3d73464cd83ab77f70",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-14",
+      "frozen_fingerprint": "9a89cb8f3bc0afe5950c8cedd811de3210ad1eed95baeaf2e5de98f9cd65a7d2",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-15",
+      "frozen_fingerprint": "9b675e88391926037c3ea753a4edfa2e987578f0ee4025fa1498d0a942c3c6da",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "reconfirmation_required"
+    },
+    {
+      "case_id": "eval-msa-16",
+      "frozen_fingerprint": "c46fecc3c2880df12e0ab06b9da94901a064b611e8c534b7e24c6b1a90a363d3",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-17",
+      "frozen_fingerprint": "1223d3a369f2aaf45fff69b54c4299b8d705634f4fd5f27a628159e3edafb66c",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-18",
+      "frozen_fingerprint": "017ef9dd168cf492b051925f4ff57ea03988be77703bbf153ce3a0d379172681",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "reconfirmation_required"
+    },
+    {
+      "case_id": "eval-msa-19",
+      "frozen_fingerprint": "61b02d26f1b1699c2621b126ce2a380283c7fab67b131a7a19649d15ef016ac4",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-msa-20",
+      "frozen_fingerprint": "61a0c52be3d0593e3b6f91736261b2a3bb7448fa046a94fbc5ea6c5b96ae1e36",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-01",
+      "frozen_fingerprint": "b26963c5861ec5e64506c12aea59a1f3cf4dbb9a8b7116192b581743b7702abc",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-02",
+      "frozen_fingerprint": "686dcbd676312e5ad0de356a0a01b1b17cd29c146ee0d22837fcd4264063d09e",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-03",
+      "frozen_fingerprint": "7b9e29f939ce74ccb6e21412c7634ffa5d5d3baa786172e758bb91a18699a154",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-04",
+      "frozen_fingerprint": "5d4d7eb1e05609c0a2ec8e41842d9c3ce302b13f62ec4ba824278c75a1d258cb",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-05",
+      "frozen_fingerprint": "a71abb5865839723544bdfc7651677da72a8bb407a9b2820e85e57842355f60d",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-06",
+      "frozen_fingerprint": "fe54f288edbd0efe776e1d6f6dd2c079da3e5baebf7410f7ead51e41c1171e53",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-07",
+      "frozen_fingerprint": "0ded44e1ba543cb99673de8418d4fadbb13a15d510b49cf2293ae6d66131783c",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-08",
+      "frozen_fingerprint": "8040b61ec237bc3eb6a469dfe82ee2e444cbd0c2fb5f9331688eef57de6752ad",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-09",
+      "frozen_fingerprint": "fd5b3a9ef056656280a8952e2df6f62f34c7be98d7b0c72f3bf6fa93ba63a8f9",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-10",
+      "frozen_fingerprint": "63bbdc0dba9c60e0effe376f663837bf5b5b7663f5be817989a8192c46069813",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-11",
+      "frozen_fingerprint": "5f08b41fc2ebb79ca24f4fbb6d9dec6aeaf07786b2688e94035a3fc0faea6dfe",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "reconfirmation_required"
+    },
+    {
+      "case_id": "eval-saudi-12",
+      "frozen_fingerprint": "8df73a8d6cea9e1f406951e0d7e01376387ae7d5efb77e1e52df1377ea03c0f5",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-13",
+      "frozen_fingerprint": "6fef529401effec141aa80ae2356d0ea6eefc83fed39f9b4f3f4e444b46286c6",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-14",
+      "frozen_fingerprint": "e319722a32c6fc92048179cd80ebec607537fe0f15109d3fae1573538b8c06c6",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-15",
+      "frozen_fingerprint": "943ef798579b8cfcf7d4a3e4b2d8aeb56b0b9444c166162d2f7179f4bd62c27c",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-16",
+      "frozen_fingerprint": "ec5b52934b65223855d22b5ff70d8b1ad7e187988f1f179c1926c7ae003a363e",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-17",
+      "frozen_fingerprint": "71f05bea9012dbe11e591a6b9f807bc78efa71868abd1b130f4b182b6ff829f1",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-18",
+      "frozen_fingerprint": "6080239c5bec37908f5b8912b5a3c2dbaa538929dd5de3182eed128a0b6222b6",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-19",
+      "frozen_fingerprint": "0c6ed53085bbbe8ee2b08bd2abf745b65fd08a5a6944f3a1556e5eb4d29e7bbe",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-saudi-20",
+      "frozen_fingerprint": "fe2e639a9c0defe9af113d970db48c0098a91ff770f1062dee2adaedb1ac9ec1",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-01",
+      "frozen_fingerprint": "977b9737a1ec9042525d047cea91490f981a286f1f6d4fe03dc62834cd6dbe2a",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-02",
+      "frozen_fingerprint": "87645d8107503207bdba490dec311c6977593a7b8a620373d7e3692d8abef91e",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-03",
+      "frozen_fingerprint": "3c51671a1e8a772b1a858b02476c3c93621cb740187fd561d57e88234f208eef",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "reconfirmation_required"
+    },
+    {
+      "case_id": "eval-english-04",
+      "frozen_fingerprint": "903aa3739778cc6a3ebaf03a8993fea4b6fcb253f99a9af80b077b297fdb390e",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-05",
+      "frozen_fingerprint": "72966d2c9f7ef462b720fc57ae9cc90b3ba8778e832dd88ad82064c164b14d05",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-06",
+      "frozen_fingerprint": "d2ff5273576ee08eb42cae569d4a755415b0cae127e8a294168b1eb71c3589f6",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "reconfirmation_required"
+    },
+    {
+      "case_id": "eval-english-07",
+      "frozen_fingerprint": "7854fa377bca627acecc560d91cf69ef2c88c3a104781f662c6f9cfebc0f892e",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-08",
+      "frozen_fingerprint": "b5a0483111277cfd036e869685724fdc7e49df3d64094c81089bb116a8f6bc6b",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-09",
+      "frozen_fingerprint": "351eb923a8fc7ab457a34c9052c8c3f0404411b0f4fc3c73ca1167433dfe235a",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-10",
+      "frozen_fingerprint": "46f25ee5416a73c7d1780f560d926f119759950f1d4e4a42365264c784d8929f",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-11",
+      "frozen_fingerprint": "287ed27a43023ff0b4a8742c297ad88f7cf67e5fe1e9a75bf6e36aec3dc92c56",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-12",
+      "frozen_fingerprint": "b5cd11c77dd722bea079d8d1349d8bb74d078694be5bb463d97c6ccee2016e00",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-13",
+      "frozen_fingerprint": "af50894f669d2e397b3417d4f8a9011ab10bf2ffed6cb2707c3190b7f6b9f1ec",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "reconfirmation_required"
+    },
+    {
+      "case_id": "eval-english-14",
+      "frozen_fingerprint": "12b999390c72fb5b42ab1e41f914435218ef0ebda269e8a8b9e335f2f244c43e",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-15",
+      "frozen_fingerprint": "7e9aa9fd2080df3550a5bfb5cda7d46821b08d7c93dae712479be004a6523122",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-16",
+      "frozen_fingerprint": "61ab99bceb5e01d25d528aecc83a1252062ccae8bd1e5780667dd402b0f6c9b8",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-17",
+      "frozen_fingerprint": "4c5228a0b83a9a073f9342cde9868d0e19c0242a640420656537a5199e51d421",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-18",
+      "frozen_fingerprint": "01969a2d24a3b1da89bfbdbde2e6caf8091a5271a3e45f892bbb628f59c1064e",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-19",
+      "frozen_fingerprint": "8c7d8b6a24d7046e5d3439be9be76a92e2368bb76348483981332c963e57ed28",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-20",
+      "frozen_fingerprint": "98191082028eef0ece6f3a5d9cb8a27fcf3f3cb90326e73192ed64a14ba2d613",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-21",
+      "frozen_fingerprint": "9ef87eddd060bfa4178c584c889a6d77ee8eb13906320333ff0bce38450e3af0",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-22",
+      "frozen_fingerprint": "b05efc906081d9ac37b6fe205b5e7b69ad95197e30c8ec1abd0551aeb2079cca",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-23",
+      "frozen_fingerprint": "cc84c2543f7a9c122eebf04c01c8e56f3936947627bd9cc38cb11f6457195da4",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-24",
+      "frozen_fingerprint": "3716f22b48c835b79c61a647d6e99f4d713f1a1701a0abef5be21cee4ffcdb52",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-25",
+      "frozen_fingerprint": "681050a8dd89679c91718f9e652c8fc5eb179d476d930c60f95d18298c929b49",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "reconfirmation_required"
+    },
+    {
+      "case_id": "eval-english-26",
+      "frozen_fingerprint": "63edf13c727d054eecb5db230b5e37bebaa69b748b9824edc4814f5d2a07bca6",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-27",
+      "frozen_fingerprint": "b842ad5c5c22f87b113826443d256527acfeac167ab0f3179a4a40628c3a936f",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "reconfirmation_required"
+    },
+    {
+      "case_id": "eval-english-28",
+      "frozen_fingerprint": "08712cb06272e8862ae57bebfae5e978e44cb8502910212ee545910a0b3a5e3a",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-29",
+      "frozen_fingerprint": "91e7dd3040eb200412ccc22cdb180d449e0dbb68ad3a72a0ff1ecde637f0a5cb",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "reconfirmation_required"
+    },
+    {
+      "case_id": "eval-english-30",
+      "frozen_fingerprint": "2c7d6f51e9c856dd92f69c33cf56395ef018e8757ec1339e5047d7902e445ac4",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "reconfirmation_required"
+    },
+    {
+      "case_id": "eval-english-31",
+      "frozen_fingerprint": "a33402b691c284ceb579135541d59da9858d24496d742300cbb0774d5bff8ae6",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-32",
+      "frozen_fingerprint": "e3e6d6c9d9d8f90e5f4ef058ef67a1aa53b78c8e38df42de99926a25360dce35",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-33",
+      "frozen_fingerprint": "1322ff503277a0072218f9a57933cb4af51c5dab009bd0cc38af9f73679588bd",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-34",
+      "frozen_fingerprint": "fb4b922c942292917ef0c3f495ec38a68fc9024db20ac3a00518b664c1c65ad8",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-35",
+      "frozen_fingerprint": "225825e583061de50d252e7aa5e66663b7833d34752e396927bdd4644aaa1efb",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-36",
+      "frozen_fingerprint": "f0be298ae5587b53d0ddc23730e07ea9e25db024bafa90ba4947f8b55d458f2f",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-37",
+      "frozen_fingerprint": "01a5c6f289b3412886ba50058dcf786c4da797609ab80378af382a134940d855",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-38",
+      "frozen_fingerprint": "fde1623aab76fd653254eb2587d83ce9ed5895eb095b84a56149632b5f5dfc8e",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-39",
+      "frozen_fingerprint": "b10ba43df96824fa3c77f61a24dbcf96cf1ab3bc863cf9904cd754c336d59874",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-english-40",
+      "frozen_fingerprint": "53928f81eb484ae7ef75fae5df76aef3b952a477bed245d1eafadbfc65344339",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-01",
+      "frozen_fingerprint": "a5800a1fe078c968c9e75cdada90412d73198e37bdff9e9e6ad827a7ce83e746",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-02",
+      "frozen_fingerprint": "76bd7e6f4338be0c4d0db903a5d4fa6e4001a19ea988f79de2a6043633320de5",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-03",
+      "frozen_fingerprint": "b72417c760527632c539d8233b21f998ff28c77ed6770deeef1dfe1178f8915d",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-04",
+      "frozen_fingerprint": "1ae5e3cdd45d9e66a116efa557515b3bc483866de292dbe9b56025a305ea75b4",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-05",
+      "frozen_fingerprint": "19021bcd3e3562d6490aa4d4fed10dc3e2f2c42f1d80bf65dddcb8eca2db16e9",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-06",
+      "frozen_fingerprint": "d99b1d6921e0bdffc163d6b33f4b26ee4d5e9704631264e6e05f4e4f520a5ca0",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-07",
+      "frozen_fingerprint": "b6915463067ed74780c90a63240fa15c959e3e5cdcd45e5bb427a00db188b515",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-08",
+      "frozen_fingerprint": "a9dd3edab919efec141a2646bc3de1f1152d43b9ee2574a3a540dad7a76987e8",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-09",
+      "frozen_fingerprint": "68cdd59e0adeecd4fcbf91db398384cc2f3d580b8d4572364565087ac44b5e60",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-10",
+      "frozen_fingerprint": "be3b98e8873c39c11181bda902ccd4c0b2a3cc3661562f0815578797977672cb",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-11",
+      "frozen_fingerprint": "dc4942abc900cce05bf5d44c3dc4fc349fd0eb4fb11e0830098cbe52bf5911ba",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-12",
+      "frozen_fingerprint": "bb0b4257442ff8e3835e358691794cef380f24ddfa479ff91529155c5ebe298c",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-13",
+      "frozen_fingerprint": "c5f2175456922324457e83906d111d8d2aa84ef7d592d50d4919aca84ae33006",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-14",
+      "frozen_fingerprint": "ff9f5f4ae7c4f025c22ac0a5fce00b73c0c1852c1ebf3b9254a7598732851559",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-15",
+      "frozen_fingerprint": "f6e39657b2a5d36ae21da3a5d6e4b07a7621cfbeaeace9a1caaf797d1521fa8d",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-16",
+      "frozen_fingerprint": "0e35bed68f2bc8afd9c906cb6d6ac3f40d10c19ff97c94740aa136e2f4b637fa",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-17",
+      "frozen_fingerprint": "88ad9516d8be7b8cdca27c2b19ff36f00980817dd76370ff8cc517c44442a023",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-18",
+      "frozen_fingerprint": "0769bf1ca380febcc50df3b92a1ea2937a8bf61522276bbb14fd11fd0d5a5e3e",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-19",
+      "frozen_fingerprint": "11464a7304cf7facea65fc638556c3a278e99ba4c3710e610349dab13b0e1a1e",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    },
+    {
+      "case_id": "eval-mixed-20",
+      "frozen_fingerprint": "0b626f0e29eec8187ea37e3d4b970054012425f116ea266fa41b7badf689e26c",
+      "reviewer_r1": "accept",
+      "reviewer_r2": "accept_same_fingerprint"
+    }
+  ]
+}
