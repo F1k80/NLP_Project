@@ -1,6 +1,8 @@
 import json
 import unittest
+from email.message import Message
 from urllib.error import HTTPError, URLError
+from unittest.mock import patch
 
 from gateway.core import Action
 from gateway.drafting import GROQ_CHAT_URL, GROQ_MODEL, GroqDraftBackend, TemplateFixtureBackend
@@ -35,6 +37,10 @@ class FakeOpener:
             raise URLError("fixture unavailable")
         if self.mode == "quota":
             raise HTTPError(request.full_url, 429, "rate limit", {}, None)
+        if self.mode in {"quota_long", "quota_again"} or (self.mode == "quota_once" and len(self.requests) == 1):
+            headers = Message()
+            headers["retry-after"] = "3600" if self.mode == "quota_long" else "1.5"
+            raise HTTPError(request.full_url, 429, "rate limit", headers, None)
         protected = json.loads(body["messages"][1]["content"])
         response = draft_response(protected, protected["reply_language"], protected["style"])
         if self.mutate:
@@ -74,6 +80,10 @@ class DraftBoundaryTests(unittest.TestCase):
                 self.assertTrue(body["response_format"]["json_schema"]["strict"])
                 self.assertNotIn("fixture-only-key", json.dumps(body))
                 visible = body["messages"][1]["content"]
+                request = json.loads(visible)
+                properties = body["response_format"]["json_schema"]["schema"]["properties"]
+                for key in ("scope", "order_ref_token", "customer_token"):
+                    self.assertEqual(properties[key], {"type": "string", "enum": [request[key]]})
                 for _, value in ticket.thread.vault.by_token.values():
                     self.assertNotIn(value, visible)
             self.assertEqual(results[-1].usage["total_tokens"], 178)
@@ -130,6 +140,35 @@ class DraftBoundaryTests(unittest.TestCase):
                 self.assertEqual(out.failure_code, code)
                 self.assertIsNone(out.restored)
                 self.assertEqual(len(opener.requests), 1)
+
+    def test_short_rate_limit_waits_and_retries_the_same_bound_request(self):
+        opener = FakeOpener(mode="quota_once")
+        ticket = ticket_with_opener(opener)
+        with patch("gateway.drafting.time.sleep") as sleep:
+            out = ticket.submit("customer", "Order reference DEMO-87003. The delivery is late.", "en")
+        self.assertEqual(out.decision.action, Action.READY)
+        self.assertIsNotNone(out.restored)
+        self.assertEqual(len(opener.requests), 2)
+        self.assertEqual(opener.requests[0], opener.requests[1])
+        self.assertEqual(out.usage["rate_limit_retries"], 1)
+        self.assertEqual(out.usage["retry_after_seconds"], 1.5)
+        sleep.assert_called_once_with(1.6)
+        properties = opener.requests[0][1]["response_format"]["json_schema"]["schema"]["properties"]
+        self.assertEqual(properties["customer_token"], {"type": "null"})
+
+    def test_long_or_repeated_rate_limits_pause_without_restoration(self):
+        for mode, attempts, cooldown in (("quota_long", 1, 3600), ("quota_again", 2, 1.5)):
+            with self.subTest(mode=mode):
+                opener = FakeOpener(mode=mode)
+                ticket = ticket_with_opener(opener)
+                with patch("gateway.drafting.time.sleep") as sleep:
+                    out = ticket.submit("customer", "Order reference DEMO-87004. The delivery is late.", "en")
+                self.assertEqual(out.decision.action, Action.REVIEW_REQUIRED)
+                self.assertEqual(out.failure_code, "RATE_LIMIT")
+                self.assertEqual(out.usage["retry_after_seconds"], cooldown)
+                self.assertIsNone(out.restored)
+                self.assertEqual(len(opener.requests), attempts)
+                self.assertEqual(sleep.call_count, attempts - 1)
 
     def test_offline_fixture_is_not_counted_as_external(self):
         out = TicketPreview(backend=TemplateFixtureBackend()).submit(
