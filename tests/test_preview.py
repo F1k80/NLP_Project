@@ -121,11 +121,16 @@ class PreviewTests(unittest.TestCase):
         self.assertFalse(ticket.thread.facts)
 
     def test_explicit_bilingual_clarification_and_follow_ups_survive_slot_model_ambiguity(self):
+        analyzed = []
+
         def model(system, payload, *, extraction):
-            if extraction:
-                text = payload["text"]
+            if not extraction:
+                self.fail("Fully recognized clauses should resolve before contextual slot inference")
+            text = payload["text"]
+            analyzed.append(text)
+            if any(text == turns[0][1] for turns in SAMPLE_TURNS.values()):
                 return json.dumps(spans_as_mentions(text, find_spans(text, ())), ensure_ascii=False)
-            self.fail("Fully recognized clauses should resolve before contextual slot inference")
+            return "malformed extraction"
 
         for language, turns in SAMPLE_TURNS.items():
             with self.subTest(language=language):
@@ -144,6 +149,7 @@ class PreviewTests(unittest.TestCase):
                 self.assertNotEqual(correction.draft_request["order_ref_token"], original)
                 self.assertIsNotNone(correction.restored)
                 self.assertEqual(backend.invocations, 3)
+        self.assertEqual(analyzed, [turns[0][1] for turns in SAMPLE_TURNS.values()])
 
     def test_unrecognized_clause_routes_to_contextual_review(self):
         def model(system, payload, *, extraction):
