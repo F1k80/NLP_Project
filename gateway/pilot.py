@@ -72,6 +72,18 @@ STYLES = {
     ),
 }
 
+CLAUSE_BOUNDARY = re.compile(r"(?<=[.!?؟؛])\s+|\r?\n")
+CLAUSE_SUBJECT = pattern(r"^(?:the|my|i)\s+")
+EMAIL_INTRO = pattern(r"^(?:email me at|my email is|بريدي(?: الإلكتروني)?)\s+")
+CORRECTION_HEADER = pattern(r"(?:correction|تصحيح)")
+REFERENCE_REPEAT = pattern(r"^(?:please use|يرجى استخدام)\s+")
+DIRECT_EDITS = {
+    "short": pattern(r"(?:make (?:the )?(?:draft|reply|response) (?:shorter|brief|concise)|"
+                     r"shorten (?:the )?(?:draft|reply|response)|اختصر (?:مسودة الرد|المسودة|الرد))"),
+    "formal": pattern(r"(?:make (?:the )?(?:draft|reply|response) (?:more )?(?:formal|professional)|"
+                      r"اجعل (?:مسودة الرد|المسودة|الرد) (?:رسميًا|أكثر رسمية))"),
+}
+
 SAMPLE_TURNS = {
     "en": (
         ("customer", "The delivery is late. My name is Kiera Vale. Email me at kiera.vale@example.invalid."),
@@ -172,6 +184,44 @@ def resolve_turn(role, text, language, thread):
         issue, evidence = next(iter(issues.items()))
         updates["issue"] = FieldUpdate(issue, evidence)
     return Turn(role, text, spans, updates, ambiguous=ambiguous, language=language), None
+
+
+def resolve_explicit_turn(role, text, language, thread, spans):
+    """Handle fully recognized clauses using the current detector's evidence."""
+    clauses = [part.strip().rstrip(".!؛").rstrip() for part in CLAUSE_BOUNDARY.split(text.strip())]
+    if role == "employee":
+        if len(clauses) == 1 and not spans:
+            for style, expression in DIRECT_EDITS.items():
+                if expression.fullmatch(clauses[0]):
+                    return Turn(role, text, language=language), style
+        return None
+
+    proposed, _ = resolve_turn(role, text, language, thread)
+    if proposed.ambiguous or not set(proposed.spans).issubset(spans):
+        return None
+    order = proposed.updates.get("order_ref")
+    issue = proposed.updates.get("issue")
+    name = proposed.updates.get("customer_name")
+    emails = {span.text for span in proposed.spans if span.label == "EMAIL"}
+    correction = order is not None and order.operation == "correct" and "order_ref" in thread.facts
+    for index, clause in enumerate(clauses):
+        subject = CLAUSE_SUBJECT.sub("", clause, count=1)
+        if issue and ISSUE_CUES[issue.value].fullmatch(subject):
+            continue
+        reference = ORDER_CUE.fullmatch(subject)
+        if order and (clause == order.value or (reference and reference.group(1) == order.value)):
+            continue
+        if correction and index == 0 and CORRECTION_HEADER.fullmatch(clause):
+            continue
+        if correction and REFERENCE_REPEAT.sub("", clause, count=1) == order.value:
+            continue
+        name_match = IDENTIFIERS["PERSON"][0].fullmatch(clause)
+        if name and name_match and name_match.group(1).strip() == name.value:
+            continue
+        if EMAIL_INTRO.sub("", clause, count=1) in emails:
+            continue
+        return None
+    return replace(proposed, spans=spans), None
 
 
 def draft_response(payload, language, style):
