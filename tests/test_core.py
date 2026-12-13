@@ -1,5 +1,6 @@
 from dataclasses import replace
 import json
+from threading import Lock
 import unittest
 from gateway.core import Action, FieldUpdate, Span, Thread, Turn, ValidationError, Vault, validate_spans
 from gateway.scoring import TurnOutcome, score_threads
@@ -34,6 +35,35 @@ def response(thread, summary=None, reply=None):
 
 
 class StateChecks(unittest.TestCase):
+    def test_transaction_reuses_runtime_tokenizer_without_copying_it(self):
+        class Runtime:
+            def __init__(self):
+                self.tokenizer_lock = Lock()
+
+            def token_count(self, text):
+                with self.tokenizer_lock:
+                    return len(text.encode("utf-8"))
+
+        counter = Runtime().token_count
+        thread = Thread(counter)
+        self.assertEqual(thread.apply(complete()).action, Action.READY)
+        self.assertIs(thread.token_counter, counter)
+        history = list(thread.history)
+        facts = dict(thread.facts)
+        tokens = dict(thread.vault.by_token)
+        input_units = thread.input_units
+
+        text = "Order DEMO-042."
+        invalid = Turn("customer", text, (span(text, "DEMO-042"),),
+                       {"order_ref": FieldUpdate("DEMO-999", text)})
+        self.assertEqual(thread.apply(invalid).action, Action.REVIEW_REQUIRED)
+        self.assertTrue(thread.review_locked)
+        self.assertIs(thread.token_counter, counter)
+        self.assertEqual(thread.history, history)
+        self.assertEqual(thread.facts, facts)
+        self.assertEqual(thread.vault.by_token, tokens)
+        self.assertEqual(thread.input_units, input_units)
+
     def test_missing_both_has_targeted_question_and_no_payload(self):
         d = fresh().apply(Turn("customer", "Please help."))
         self.assertEqual(d.action, Action.NEED_INFO)
