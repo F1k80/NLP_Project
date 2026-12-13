@@ -18,8 +18,10 @@
     "temperature": 0.1,
     "reasoning_effort": "none",
     "max_completion_tokens": 512,
-    "response_format": "strict JSON schema",
+    "response_format": "Strict JSON schema with exact active case and placeholder bindings",
     "free_tier_pacing_tokens_per_minute": 7000,
+    "max_short_rate_limit_retries_per_request": 1,
+    "short_rate_limit_retry_after_limit_seconds": 60,
     "free_tier_soft_run_token_budget": 170000
   },
   "evaluation_units": "100 independent cases; all 180 turns; complete cases as paired units",
