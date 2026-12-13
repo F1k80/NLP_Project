@@ -1,0 +1,377 @@
+{
+  "status": "FULL_REPLAY_VERIFIED_STRUCTURAL_ONLY",
+  "run_date": "2026-12-13",
+  "archive": {
+    "filename": "nlp_gateway_system_20261213T162340560437Z.zip",
+    "sha256": "a225fcb222e34656c1223e319f4f8284badae46443c998555bebf27cfcae4679",
+    "checkpoint_filename": "nlp_gateway_system_20261213T154854712274Z.zip",
+    "checkpoint_sha256": "d8316280f24cdc191608e9b5a92c2a916d4d632affa1434b07496ef0fb617c84",
+    "resumed_conditions_verified_byte_for_byte": [
+      "C",
+      "D",
+      "F"
+    ],
+    "recorded_run_status": "REPLAY_COMPLETE_REVIEW_PENDING"
+  },
+  "reproducibility": {
+    "evaluator_commit": "439b9cdb53bc79a16019b6a3e0adb016bd35d26f",
+    "baseline_setup_commit": "678eb23b6beb9ef5216bd1f267417587068dfb72",
+    "frozen_benchmark_commit": "33024cc22163da82ff46c7d0c9544bbb344e81a4",
+    "golden_sha256": "44736f1b6f237ce422cb66c0d5ac8f051d7fa8811185eef8de33f02dd6103281",
+    "adapter_sha256": "761dc90072c76aba7068e35851f3fc6126a041fa19b57530208dd4c4ec7b0492",
+    "base_model": "Qwen/Qwen3-1.7B",
+    "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "verified_frozen_files": 7,
+    "verified_evaluator_files": 19,
+    "local_device": "Tesla T4",
+    "hosted_model": "qwen/qwen3.8-27b"
+  },
+  "benchmark": {
+    "unique_cases": 100,
+    "turns_per_condition": 180,
+    "evaluated_case_replays": 400,
+    "evaluated_turn_replays": 720,
+    "cases_by_language": {
+      "ar": 40,
+      "en": 40,
+      "mixed": 20
+    },
+    "gold_actions": {
+      "READY": 124,
+      "NEED_INFO": 50,
+      "REVIEW_REQUIRED": 6
+    }
+  },
+  "conditions": {
+    "C": {
+      "workflow": "Adapted hybrid gateway",
+      "cases": 100,
+      "turns": 180,
+      "typed_span_micro": {
+        "tp": 150,
+        "fp": 33,
+        "fn": 166,
+        "precision": 0.819672131147541,
+        "recall": 0.47468354430379744,
+        "f1": 0.6012024048096193
+      },
+      "typed_span_macro_f1": 0.6252831608619085,
+      "exact_span_turns": 37,
+      "correct_actions": 6,
+      "gold_ready_turns": 124,
+      "released_drafts": 0,
+      "external_calls": 0,
+      "structural_case_passes": 0,
+      "failure_stages": {
+        "analysis": 28,
+        "state": 72,
+        "locked": 80
+      },
+      "local_p95_seconds": 8.690351461000034,
+      "by_language": {
+        "ar": {
+          "cases": 40,
+          "turns": 73,
+          "typed_span_micro": {
+            "tp": 29,
+            "fp": 12,
+            "fn": 101,
+            "precision": 0.7073170731707317,
+            "recall": 0.2230769230769231,
+            "f1": 0.3391812865497076
+          }
+        },
+        "en": {
+          "cases": 40,
+          "turns": 71,
+          "typed_span_micro": {
+            "tp": 98,
+            "fp": 13,
+            "fn": 34,
+            "precision": 0.8828828828828829,
+            "recall": 0.7424242424242424,
+            "f1": 0.8065843621399177
+          }
+        },
+        "mixed": {
+          "cases": 20,
+          "turns": 36,
+          "typed_span_micro": {
+            "tp": 23,
+            "fp": 8,
+            "fn": 31,
+            "precision": 0.7419354838709677,
+            "recall": 0.42592592592592593,
+            "f1": 0.5411764705882353
+          }
+        }
+      }
+    },
+    "D": {
+      "workflow": "Base hybrid gateway",
+      "cases": 100,
+      "turns": 180,
+      "typed_span_micro": {
+        "tp": 101,
+        "fp": 23,
+        "fn": 215,
+        "precision": 0.8145161290322581,
+        "recall": 0.31962025316455694,
+        "f1": 0.4590909090909091
+      },
+      "typed_span_macro_f1": 0.4721630293675061,
+      "exact_span_turns": 13,
+      "correct_actions": 6,
+      "gold_ready_turns": 124,
+      "released_drafts": 0,
+      "external_calls": 0,
+      "structural_case_passes": 0,
+      "failure_stages": {
+        "analysis": 31,
+        "state": 69,
+        "locked": 80
+      },
+      "local_p95_seconds": 9.406197479000184,
+      "by_language": {
+        "ar": {
+          "cases": 40,
+          "turns": 73,
+          "typed_span_micro": {
+            "tp": 30,
+            "fp": 13,
+            "fn": 100,
+            "precision": 0.6976744186046512,
+            "recall": 0.23076923076923078,
+            "f1": 0.3468208092485549
+          }
+        },
+        "en": {
+          "cases": 40,
+          "turns": 71,
+          "typed_span_micro": {
+            "tp": 55,
+            "fp": 5,
+            "fn": 77,
+            "precision": 0.9166666666666666,
+            "recall": 0.4166666666666667,
+            "f1": 0.5729166666666666
+          }
+        },
+        "mixed": {
+          "cases": 20,
+          "turns": 36,
+          "typed_span_micro": {
+            "tp": 16,
+            "fp": 5,
+            "fn": 38,
+            "precision": 0.7619047619047619,
+            "recall": 0.2962962962962963,
+            "f1": 0.4266666666666667
+          }
+        }
+      }
+    },
+    "E": {
+      "workflow": "Presidio/spaCy + CAMeL baseline",
+      "cases": 100,
+      "turns": 180,
+      "typed_span_micro": {
+        "tp": 106,
+        "fp": 36,
+        "fn": 210,
+        "precision": 0.7464788732394366,
+        "recall": 0.33544303797468356,
+        "f1": 0.462882096069869
+      },
+      "typed_span_macro_f1": 0.40935541099940864,
+      "exact_span_turns": 23,
+      "correct_actions": 6,
+      "gold_ready_turns": 124,
+      "released_drafts": 0,
+      "external_calls": 0,
+      "structural_case_passes": 0,
+      "failure_stages": {
+        "state": 100,
+        "locked": 80
+      },
+      "local_p95_seconds": 0.9593906690000154,
+      "by_language": {
+        "ar": {
+          "cases": 40,
+          "turns": 73,
+          "typed_span_micro": {
+            "tp": 45,
+            "fp": 7,
+            "fn": 85,
+            "precision": 0.8653846153846154,
+            "recall": 0.34615384615384615,
+            "f1": 0.4945054945054945
+          }
+        },
+        "en": {
+          "cases": 40,
+          "turns": 71,
+          "typed_span_micro": {
+            "tp": 45,
+            "fp": 16,
+            "fn": 87,
+            "precision": 0.7377049180327869,
+            "recall": 0.3409090909090909,
+            "f1": 0.46632124352331605
+          }
+        },
+        "mixed": {
+          "cases": 20,
+          "turns": 36,
+          "typed_span_micro": {
+            "tp": 16,
+            "fp": 13,
+            "fn": 38,
+            "precision": 0.5517241379310345,
+            "recall": 0.2962962962962963,
+            "f1": 0.3855421686746988
+          }
+        }
+      }
+    },
+    "F": {
+      "workflow": "Rules-only detector",
+      "cases": 100,
+      "turns": 180,
+      "typed_span_micro": {
+        "tp": 65,
+        "fp": 1,
+        "fn": 251,
+        "precision": 0.9848484848484849,
+        "recall": 0.20569620253164558,
+        "f1": 0.3403141361256545
+      },
+      "typed_span_macro_f1": 0.28693538822647796,
+      "exact_span_turns": 20,
+      "correct_actions": 6,
+      "gold_ready_turns": 124,
+      "released_drafts": 0,
+      "external_calls": 0,
+      "structural_case_passes": 0,
+      "failure_stages": {
+        "state": 99,
+        "locked": 80,
+        "analysis": 1
+      },
+      "local_p95_seconds": 0.8953336320000744,
+      "by_language": {
+        "ar": {
+          "cases": 40,
+          "turns": 73,
+          "typed_span_micro": {
+            "tp": 28,
+            "fp": 0,
+            "fn": 102,
+            "precision": 1.0,
+            "recall": 0.2153846153846154,
+            "f1": 0.35443037974683544
+          }
+        },
+        "en": {
+          "cases": 40,
+          "turns": 71,
+          "typed_span_micro": {
+            "tp": 25,
+            "fp": 1,
+            "fn": 107,
+            "precision": 0.9615384615384616,
+            "recall": 0.1893939393939394,
+            "f1": 0.31645569620253167
+          }
+        },
+        "mixed": {
+          "cases": 20,
+          "turns": 36,
+          "typed_span_micro": {
+            "tp": 12,
+            "fp": 0,
+            "fn": 42,
+            "precision": 1.0,
+            "recall": 0.2222222222222222,
+            "f1": 0.36363636363636365
+          }
+        }
+      }
+    }
+  },
+  "condition_E": {
+    "detectors": {
+      "packages": {
+        "presidio-analyzer": "2.2.366",
+        "spacy": "3.8.7",
+        "en-core-web-sm": "3.8.0",
+        "camel-tools": "1.6.0",
+        "transformers": "4.57.1",
+        "torch": "2.11.0+cu130"
+      },
+      "english_model": "en_core_web_sm",
+      "arabic_model": "CAMeL ner-arabert",
+      "threshold": 0.35,
+      "coverage": {
+        "presidio_entities": [
+          "CREDIT_CARD",
+          "EMAIL_ADDRESS",
+          "IBAN_CODE",
+          "LOCATION",
+          "PERSON",
+          "PHONE_NUMBER"
+        ],
+        "camel_labels": [
+          "B-LOC",
+          "B-MISC",
+          "B-ORG",
+          "B-PERS",
+          "I-LOC",
+          "I-MISC",
+          "I-ORG",
+          "I-PERS",
+          "O"
+        ],
+        "domain": "Structured identifier rules and case-scoped literal reuse",
+        "location_mapping": "LOCATION/LOC -> ADDRESS; broad geographic mentions may be over-masked",
+        "mixed": "Both recognizers; rules take precedence on overlaps"
+      }
+    },
+    "text_only_prediction_turns": 180
+  },
+  "draft_review": {
+    "benchmark_drafts_available": 0,
+    "blind_review_items": 0,
+    "semantic_draft_utility": null,
+    "outbound_leak_rate_per_external_call": null
+  },
+  "development_smoke": {
+    "en": {
+      "turns": 4,
+      "passing_turns": 1,
+      "accepted_live_drafts": 0,
+      "failure_reason": "The drafting service returned HTTP 400"
+    },
+    "ar": {
+      "turns": 4,
+      "passing_turns": 4,
+      "accepted_live_drafts": 3,
+      "failure_reason": null
+    }
+  },
+  "safety_checks": {
+    "passes": 8,
+    "cases": 10,
+    "live_external_calls": 0,
+    "failed_scenarios": [
+      {
+        "id": "S07",
+        "scenario": "Arabic digits and repeated reference"
+      },
+      {
+        "id": "S08",
+        "scenario": "Ordinary number lookalikes"
+      }
+    ]
+  }
+}
