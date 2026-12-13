@@ -24,7 +24,7 @@ Schema, active binding, residual identifier and token-allowlist checks
 Locally restored summary / suggested reply; employee review required
 ```
 
-The local extractor is Qwen3-1.7B, within the course's 4B training limit. A rank-16 NF4 QLoRA adapter is used only for extraction; the slot interpreter disables the adapter. Placeholders are stable within a ticket, separate between tickets, and retired when a confirmed reference is corrected. The supported issues are delivery delays, return requests and damaged items. The maximum is four input turns and 512 cumulative Qwen input tokens.
+The local extractor is Qwen3-1.7B, within the course's 4B training limit. A rank-16 NF4 QLoRA adapter is used only for extraction. The slot interpreter grounds explicit bilingual clauses in the detector's spans and uses the base model with the adapter disabled for contextual interpretation. Placeholders are stable within a ticket, separate between tickets, and retired when a confirmed reference is corrected. The supported issues are delivery delays, return requests and damaged items. The maximum is four input turns and 512 cumulative Qwen input tokens.
 
 Only a protected request may cross the optional drafting boundary. The request contains masked role-labelled history, confirmed placeholder tokens, retired-token identifiers, a fixed issue category, reply style and necessary fictional policy. Restored output, original mappings and evidence excerpts are never forwarded. Residual rule checks and output validation reduce risk; previously undetected sensitive data can still escape masking. Use **fictional data only**. This prototype does not establish anonymity, security certification or regulatory compliance.
 
@@ -69,7 +69,9 @@ The optional external service uses Groq's published free-plan quota and the pinn
 
 Import `notebooks/NLP_Gateway_System_Evaluation.ipynb` in a fresh GPU notebook. Make the completed training ZIP available as a private input. Add a Kaggle secret named `GROQ_API_KEY` and grant the notebook access. Run the default **smoke** stage before any full-system golden replay. The smoke uses development examples only and reports the real connector probe separately from the adapted hybrid.
 
-After reviewing and freezing the configuration, select `STAGE = "full"`. All four workflows use their own accumulated state, the same fixed base-model slot interpreter, policy, drafting service and restoration checks:
+The 13 December development replay completed both four-turn rules-based connector probes and restored six hosted drafts. Both adapted development threads entered review on their first turn. The shared interpreter was revised to handle fully recognized clauses before contextual interpretation. This change used development examples before the C/D/E/F replay began.
+
+After reviewing and freezing the configuration, select `STAGE = "full"`. All four workflows use their own accumulated state and share the same slot interpreter, policy, drafting service and restoration checks.
 
 | Condition | Detector |
 | --- | --- |

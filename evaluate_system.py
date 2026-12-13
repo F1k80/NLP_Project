@@ -179,6 +179,8 @@ def smoke(model, backend, policy_path, mode):
                     "expected_action": "NEED_INFO" if index == 0 else "READY",
                     "observed_action": decision.action.value, "reason": decision.reason,
                     "question": decision.question, "protected_message": result.masked_message,
+                    "detected_spans": [{"start": span.start, "end": span.end, "label": span.label}
+                                       for span in result.spans],
                     "draft_request": result.draft_request, "protected_reply": result.protected_reply,
                     "restored": result.restored, "external_attempted": result.external_attempted,
                     "failure_stage": result.failure_stage, "failure_code": result.failure_code,
