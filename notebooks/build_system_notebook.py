@@ -136,6 +136,8 @@ if STAGE == "full" and "E" in CONDITIONS and PREPARE_BASELINE_E and not (run_dir
     import venv
     baseline_env = output_root / "nlp_gateway_baseline_env"
     venv.EnvBuilder(with_pip=False, system_site_packages=True).create(baseline_env)
+    # CAMeL Tools writes its catalogue into this directory during its first import.
+    (baseline_env / "camel_data").mkdir(exist_ok=True)
     baseline_python = baseline_env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     probe = subprocess.run([str(baseline_python), "-m", "pip", "--version"], capture_output=True)
     if probe.returncode:
