@@ -155,7 +155,8 @@ class Thread:
     def apply(self, turn: Turn) -> Decision:
         if self.review_locked:
             return Decision(Action.REVIEW_REQUIRED, reason="Case is locked for manual review")
-        working = deepcopy(self)
+        # Copy the case state while sharing the tokenizer owned by the model runtime.
+        working = deepcopy(self, {id(self.token_counter): self.token_counter})
         try:
             decision = working._apply_validated(turn)
         except ValidationError as exc:
