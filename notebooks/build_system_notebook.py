@@ -19,9 +19,9 @@ INTRO = """# Bilingual Customer Support Privacy Gateway — integration and eval
 1. Open a new Kaggle notebook with Internet and a GPU accelerator enabled.
 2. Add the completed `nlp_gateway_training_*.zip` as a private input dataset (or keep it in the current notebook's working directory).
 3. In Kaggle **Add-ons → Secrets**, add a secret named **GROQ_API_KEY**, using a free GroqCloud API key from your own account. Grant notebook access. Never paste the key into a cell or repository.
-4. Leave `STAGE = "smoke"` and run all cells first. This checks the live hosted connector using fictional rules-based examples and separately exercises the trained local hybrid. It reads no golden outcome for prediction.
-5. Download the printed `nlp_gateway_system_*.zip`. Inspect the smoke evidence before running the final benchmark.
-6. Once the configuration is frozen, use `STAGE = "full"` for C, D, F and E. A/B are produced by the training notebook. The full replay stores completed cases and pauses if the free hosted quota is reached. For a restarted Kaggle session, add the previous evaluation ZIP and set `RESUME_ZIP` to its path.
+4. Leave `STAGE = "full"` and run all cells. One run records the two bilingual development threads, then evaluates C, D, F and E on the frozen benchmark. A/B were produced by the training notebook.
+5. Download the printed `nlp_gateway_system_*.zip` when the evaluation finishes or pauses. The archive includes completed cases and an anonymized draft review sheet when live drafts are available.
+6. To continue a paused full run, add its latest evaluation ZIP and set `RESUME_ZIP` to that path. Keep the same notebook version and training ZIP.
 
 All data sent to the hosted service must be fictional and protected. The local model and mappings stay local. A template fixture run proves engineering behaviour only; it is not evidence of live draft utility. Released live drafts require two genuine blinded reviews.
 """
@@ -32,7 +32,7 @@ os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
 TRAINING_ZIP = None             # e.g. "/kaggle/input/my-private-training/nlp_gateway_training_....zip"
 RESUME_ZIP = None               # previous system-evaluation checkpoint ZIP, if resuming
-STAGE = "smoke"                 # switch to "full" only after the smoke has been checked
+STAGE = "full"                  # the run includes both adapted development threads
 DRAFT_MODE = "groq"             # "fixture" is offline engineering only, NOT a live result
 CONDITIONS = ("C", "D", "F", "E")
 PREPARE_BASELINE_E = True       # isolated Presidio/CAMeL environment
