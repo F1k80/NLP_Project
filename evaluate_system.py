@@ -162,9 +162,9 @@ def analyzer_for(model, condition, language, baseline=None, case=None):
 def smoke(model, backend, policy_path, mode):
     """Development examples only; no golden test outcomes used for tuning."""
     traces = []
-    for language, turns in SAMPLE_TURNS.items():
-        # First exercise the real connector independently of extractor quality.
-        for path in ("connector_probe_rules", "adapted_hybrid"):
+    # Prioritize both end-to-end workflows when the hosted quota is limited.
+    for path in ("adapted_hybrid", "connector_probe_rules"):
+        for language, turns in SAMPLE_TURNS.items():
             ticket = TicketPreview(
                 analyzer_for(model, "C", language) if path == "adapted_hybrid" else
                 resolve_turn,
@@ -359,6 +359,8 @@ def evaluate_workflow(training_zip, run_dir, *, stage="smoke", mode="groq", api_
             write_progress(run_dir, status, traces, cases, mode, policy, salt)
         status["backend_attempts_this_run"] = backend.invocations if mode == "groq" else 0
         status["hosted_tokens_this_run"] = getattr(backend, "total_tokens", 0) if mode == "groq" else 0
+        if status["status"] in {"BLOCKED_ENDPOINT", "PAUSED_ENDPOINT_RATE_LIMIT"} and "retry_after_seconds" in backend.last_usage:
+            status["retry_after_seconds"] = backend.last_usage["retry_after_seconds"]
         status["peak_allocated_gib"] = round(torch.cuda.max_memory_allocated(0) / 2**30, 3) if torch.cuda.is_available() else None
         if sys.platform.startswith("linux"):
             import resource
