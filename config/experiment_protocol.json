@@ -11,7 +11,7 @@
     "O": "optional diagnostic gold-span oracle; never a deployable baseline"
   },
   "local_model": "Qwen/Qwen3-1.7B",
-  "shared_slot_interpreter": "fixed base model, adapter disabled",
+  "shared_slot_interpreter": "Exact-source bilingual rules for fully recognized clauses, with fixed base-model contextual interpretation and adapter disabled",
   "hosted_drafting": {
     "provider": "GroqCloud",
     "model": "qwen/qwen3.8-27b",
