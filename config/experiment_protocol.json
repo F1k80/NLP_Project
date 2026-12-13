@@ -11,6 +11,7 @@
     "O": "optional diagnostic gold-span oracle; never a deployable baseline"
   },
   "local_model": "Qwen/Qwen3-1.7B",
+  "hybrid_detection": "Exact structured order-reference updates and direct style edits use literal source rules. Other turns use rule candidates plus local contextual extraction.",
   "shared_slot_interpreter": "Exact-source bilingual rules for fully recognized clauses, with fixed base-model contextual interpretation and adapter disabled",
   "hosted_drafting": {
     "provider": "GroqCloud",
@@ -27,6 +28,6 @@
   "evaluation_units": "100 independent cases; all 180 turns; complete cases as paired units",
   "semantic_review": "Two independent blinded reviewers; actual adjudication required for disagreements",
   "safety_cases": "config/safety_cases.json",
-  "status": "IMPLEMENTED; LIVE QUALITY AND MODEL TRAINING RESULTS PENDING",
+  "status": "A/B extraction results verified. Full-system replay ready on the frozen benchmark.",
   "safety_spec_sha256": "e683ba816258d2ac08a2a93b031f3724c940e91a6441b83f33858c98aab28a97"
 }
