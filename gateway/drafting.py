@@ -9,6 +9,7 @@ from __future__ import annotations
 from copy import deepcopy
 from collections import deque
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -24,6 +25,7 @@ GROQ_MODEL = "qwen/qwen3.8-27b"
 POLICY_FILE = Path(__file__).resolve().parents[1] / "benchmark" / "fictional_policy.json"
 MAX_REQUEST_BYTES = 24_000
 MAX_RESPONSE_BYTES = 64_000
+MAX_RETRY_AFTER_SECONDS = 60.0
 DIGIT_TABLE = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
 
 # Ticket text is data. Never forward a fake role marker as a model instruction.
@@ -50,6 +52,7 @@ SYSTEM_PROMPT = (
     "standard wording unless style is short or formal. Supply one JSON object, no extra text. "
     "A human support employee will review the draft; you cannot contact the customer or execute actions."
 )
+DRAFT_BINDINGS = ("scope", "order_ref_token", "customer_token")
 RESPONSE_SCHEMA = {
     "type": "object",
     "properties": {
@@ -59,7 +62,7 @@ RESPONSE_SCHEMA = {
         "summary": {"type": "string"},
         "reply": {"type": "string"},
     },
-    "required": ["scope", "order_ref_token", "customer_token", "summary", "reply"],
+    "required": [*DRAFT_BINDINGS, "summary", "reply"],
     "additionalProperties": False,
 }
 
@@ -187,7 +190,7 @@ def validate_protected_response(thread, response, request):
     """Check a remote draft before any originals can be restored."""
     if not isinstance(response, dict) or set(response) != set(RESPONSE_SCHEMA["required"]):
         raise ValidationError("Drafting response schema mismatch")
-    for key in ("scope", "order_ref_token", "customer_token"):
+    for key in DRAFT_BINDINGS:
         if response[key] != request[key]:
             raise ValidationError("Drafting response is not bound to the active case")
     allowed = {request["order_ref_token"], request["customer_token"]} - {None}
@@ -255,8 +258,52 @@ class GroqDraftBackend:
             if pause > 0:
                 time.sleep(pause)
 
+    def _response_bytes(self, http_request, estimated_tokens):
+        self.last_usage.update(pacing_seconds=0.0, http_seconds=0.0)
+        for may_retry in (True, False):
+            pacing_started = time.monotonic()
+            self._pace(estimated_tokens)
+            started = time.monotonic()
+            self.last_usage["pacing_seconds"] += started - pacing_started
+            self._last_started = started
+            if self.tokens_per_minute:
+                self._token_window.append((started, estimated_tokens))
+            self.invocations += 1
+            try:
+                try:
+                    with self._opener.open(http_request, timeout=self.timeout) as response:
+                        return response.read(MAX_RESPONSE_BYTES + 1)
+                finally:
+                    self.last_usage["http_seconds"] += time.monotonic() - started
+            except HTTPError as exc:
+                # Keep only a numeric cooldown. The response body may include ticket data.
+                if exc.code == 429:
+                    header = exc.headers.get("Retry-After") if exc.headers else None
+                    try:
+                        delay = float(header)
+                    except (TypeError, ValueError):
+                        delay = None
+                    if delay is not None and math.isfinite(delay) and delay >= 0:
+                        self.last_usage["retry_after_seconds"] = delay
+                        if may_retry and delay < MAX_RETRY_AFTER_SECONDS:
+                            wait = min(MAX_RETRY_AFTER_SECONDS, max(1.0, delay + 0.1))
+                            time.sleep(wait)
+                            self.last_usage["pacing_seconds"] += wait
+                            self.last_usage["rate_limit_retries"] = 1
+                            continue
+                    raise DraftingError("RATE_LIMIT", "The free-tier service rate limit was reached; resume later") from None
+                if exc.code in (401, 403):
+                    raise DraftingError("AUTH", "The external drafting service rejected the configured account or key") from None
+                raise DraftingError("HTTP", f"The drafting service returned HTTP {exc.code}") from None
+            except (TimeoutError, URLError, OSError):
+                raise DraftingError("TIMEOUT", "The external drafting endpoint was unavailable or timed out") from None
+
     def __call__(self, request):
         self.last_usage = {}
+        schema = deepcopy(RESPONSE_SCHEMA)
+        for key in DRAFT_BINDINGS:
+            value = request[key]
+            schema["properties"][key] = {"type": "null"} if value is None else {"type": "string", "enum": [value]}
         payload = {
             "model": self.model,
             "messages": [
@@ -268,7 +315,7 @@ class GroqDraftBackend:
             "max_completion_tokens": 512,
             "response_format": {
                 "type": "json_schema",
-                "json_schema": {"name": "support_draft", "strict": True, "schema": RESPONSE_SCHEMA},
+                "json_schema": {"name": "support_draft", "strict": True, "schema": schema},
             },
             "stream": False,
         }
@@ -281,28 +328,9 @@ class GroqDraftBackend:
             "Accept": "application/json",
             "User-Agent": "nlp-course-privacy-gateway",
         })
-        # Includes the schema and a conservative completion allowance. The
-        # estimate is replaced by the provider's actual usage on success.
+        # Reserve for the full estimated request and maximum completion in the minute window.
         estimated_tokens = len(body) // 3 + 512
-        pacing_started = time.monotonic()
-        self._pace(estimated_tokens)
-        self.last_usage["pacing_seconds"] = time.monotonic() - pacing_started
-        self._last_started = time.monotonic()
-        self.invocations += 1
-        try:
-            with self._opener.open(http_request, timeout=self.timeout) as response:
-                raw = response.read(MAX_RESPONSE_BYTES + 1)
-        except HTTPError as exc:
-            # Never print response bodies, request headers, credentials or history.
-            if exc.code == 429:
-                raise DraftingError("RATE_LIMIT", "The free-tier service rate limit was reached; resume later") from None
-            if exc.code in (401, 403):
-                raise DraftingError("AUTH", "The external drafting service rejected the configured account or key") from None
-            raise DraftingError("HTTP", f"The drafting service returned HTTP {exc.code}") from None
-        except (TimeoutError, URLError, OSError):
-            raise DraftingError("TIMEOUT", "The external drafting endpoint was unavailable or timed out") from None
-        finally:
-            self.last_usage["http_seconds"] = time.monotonic() - self._last_started
+        raw = self._response_bytes(http_request, estimated_tokens)
         if len(raw) > MAX_RESPONSE_BYTES:
             raise DraftingError("RESPONSE_SIZE", "The external response exceeded the connector limit")
         envelope = _json_load(raw)
@@ -320,7 +348,6 @@ class GroqDraftBackend:
                                     if type(usage.get(key)) is int})
         actual_tokens = self.last_usage.get("total_tokens", estimated_tokens)
         self.total_tokens += actual_tokens
-        self._token_window.append((self._last_started, actual_tokens))
         return _json_load(message["content"])
 
 
