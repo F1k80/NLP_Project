@@ -39,7 +39,7 @@ The 100-case benchmark (180 messages) was primary-reviewed, with 11 requested co
 
 The December 10 Kaggle preflight completed all seven stages. Its rank-8 NF4 model had 8,716,288 trainable parameters, finite forward loss and 2.426 GiB allocated GPU memory. The earlier live hybrid detector produced four valid and two exact predictions on six development examples, and both live thread walkthroughs entered review on the first message. The earlier preflight was development-only. On 11 December the subsequent real rank-16 QLoRA run succeeded: the NF4 CUDA probe passed, all 243 optimizer steps completed, and the exported adapter contains 17,432,576 finite parameters. The frozen extraction traces were recomputed independently from the archived predictions.
 
-The local engineering suite covers the protected drafting boundary, missing-information handling, multi-turn edits, baseline integration and scoring. See `verification/connector_checks.json`. A/B extraction measurements are complete. The initial full replay completed C, D and F on all 100 cases and 180 turns each. The live local analyzer with controlled responses passed 8 of 10 safety cases.
+The local engineering suite covers the protected drafting boundary, missing-information handling, multi-turn edits, baseline integration and scoring. See `verification/connector_checks.json`. All six planned evaluation conditions are measured. The full replay completed C, D, E and F on all 100 cases and 180 turns each. The live local analyzer with controlled responses passed 8 of 10 safety cases.
 
 ## 1. Prepare and train on Kaggle
 
@@ -84,7 +84,18 @@ All four workflows use their own accumulated state and share the same slot inter
 
 Condition E uses a separate CPU package environment to protect the Qwen dependencies. Unsupported or unavailable recognizers are reported; another detector is never substituted and called E. An explicitly named gold-span oracle (O) is optional diagnostic work only.
 
-The initial frozen replay measured typed-span micro F1 of 60.12% for C, 45.91% for D and 34.03% for F. Each condition sent all 180 turns to review, matching the six gold review actions and producing zero drafts. The benchmark therefore yielded no live draft sample for semantic evaluation. The adapted Arabic development thread completed four turns and restored three live drafts. The remaining condition E stopped when Kaggle's `ensurepip` failed. The updated notebook prepares its isolated environment with the available pip and resumes from the existing checkpoint.
+### Verified full-system results (100 cases per condition)
+
+| Condition | Typed-span precision | Typed-span recall | Typed-span micro F1 | Correct turn actions | Structural case passes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| C · Adapted hybrid | 81.97% | 47.47% | 60.12% | 6/180 | 0/100 |
+| D · Base hybrid | 81.45% | 31.96% | 45.91% | 6/180 | 0/100 |
+| E · Presidio, spaCy and CAMeL | 74.65% | 33.54% | 46.29% | 6/180 | 0/100 |
+| F · Rules only | 98.48% | 20.57% | 34.03% | 6/180 | 0/100 |
+
+C improved overall typed-span micro F1 by 14.21 percentage points over D. E had the highest Arabic micro F1 among the four workflows at 49.45%, compared with 33.92% for C. Every case entered review on the first turn. Across all workflows, the six correctly classified review turns were the only action matches, and all 124 draft-eligible turns per condition remained unreleased. The zero external calls leave an empty sample for measuring benchmark draft utility and leakage per call.
+
+The adapted Arabic development thread completed four turns and restored three live drafts. The English development thread in the same export asked for the missing reference and stopped on a hosted HTTP 400 at turn two. The completed run reused the previously measured C, D and F traces byte for byte. The frozen hashes, evaluator hashes and all 720 replayed turns were independently verified. See the [aggregate full-system evidence](verification/verified_full_system_evidence.json).
 
 The full runner checkpoints whole cases and pauses on a free-tier budget or account/quota blocker. Resume from the prior ZIP using the **same** code, model revision, adapter, benchmark, and endpoint. Preallocated 100-case totals are not measured results. The comparison report reports actual completed denominators and error counts, typed span metrics, provisional structural thread results, privacy checks and latency. Live semantic draft utility requires two genuine blinded human reviews. Only their agreed/adjudicated flags are imported into the frozen scoring rules. Reviewers fill separate copies of `review_blinded.tsv` using yes/no for usefulness, invented facts and wrong restoration. Keep `review_key.json` separate until review is complete. No human comments or identifiers are required in published aggregate metrics.
 
@@ -135,7 +146,9 @@ python -m unittest discover -s tests -v
 python -m gateway.safety
 ```
 
-## 4. Prepare the Hugging Face model package
+## 4. Published adapter and reproduction
+
+The trained QLoRA adapter and its model card are available on [Hugging Face](https://huggingface.co/F1k80/nlp-gateway-qwen3-1.7b-pii-lora).
 
 The successful optimizer run is now verified. The helper verifies the archive and builds the release PEFT adapter with a model card populated only by recorded training and A/B measurement evidence, normalizes the base-model path to the pinned Hub revision, and excludes raw records and pickle files:
 
