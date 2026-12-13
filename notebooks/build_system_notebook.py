@@ -21,7 +21,7 @@ INTRO = """# Bilingual Customer Support Privacy Gateway — integration and eval
 3. In Kaggle **Add-ons → Secrets**, add a secret named **GROQ_API_KEY**, using a free GroqCloud API key from your own account. Grant notebook access. Never paste the key into a cell or repository.
 4. Leave `STAGE = "full"` and run all cells. One run records the two bilingual development threads, then evaluates C, D, F and E on the frozen benchmark. A/B were produced by the training notebook.
 5. Download the printed `nlp_gateway_system_*.zip` when the evaluation finishes or pauses. The archive includes completed cases and an anonymized draft review sheet when live drafts are available.
-6. To continue a paused full run, add its latest evaluation ZIP and set `RESUME_ZIP` to that path. Keep the same notebook version and training ZIP.
+6. To continue a partial run, add its evaluation ZIP as a private input and set `RESUME_ZIP` to its filename or full path. The runner checks that the evaluator, training artifact, and frozen benchmark match before resuming.
 
 All data sent to the hosted service must be fictional and protected. The local model and mappings stay local. A template fixture run proves engineering behaviour only; it is not evidence of live draft utility. Released live drafts require two genuine blinded reviews.
 """
@@ -31,7 +31,7 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 os.environ["TOKENIZERS_PARALLELISM"] = "false"
 
 TRAINING_ZIP = None             # e.g. "/kaggle/input/my-private-training/nlp_gateway_training_....zip"
-RESUME_ZIP = None               # previous system-evaluation checkpoint ZIP, if resuming
+RESUME_ZIP = None               # previous system-evaluation checkpoint ZIP filename or absolute path
 STAGE = "full"                  # the run includes both adapted development threads
 DRAFT_MODE = "groq"             # "fixture" is offline engineering only, NOT a live result
 CONDITIONS = ("C", "D", "F", "E")
@@ -109,12 +109,37 @@ tag = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
 run_dir = output_root / ("nlp_gateway_system_run_" + tag)
 run_dir.mkdir()
 if RESUME_ZIP:
-    with ZipFile(RESUME_ZIP) as archive:
+    resume_path = Path(RESUME_ZIP)
+    if not resume_path.is_file() and str(resume_path) == resume_path.name:
+        working_match = output_root / resume_path.name
+        candidates = [working_match] if working_match.is_file() else []
+        input_root = Path("/kaggle/input")
+        if input_root.is_dir():
+            candidates.extend(p for p in input_root.rglob(resume_path.name) if p.is_file())
+        if len(candidates) != 1:
+            raise ValueError(f"Found {len(candidates)} files named {resume_path.name}. Set RESUME_ZIP to the exact path.")
+        resume_path = candidates[0]
+    print("Continuing checkpoint:", resume_path.name)
+    with ZipFile(resume_path) as archive:
+        if len(set(archive.namelist())) != len(archive.namelist()):
+            raise ValueError("The checkpoint ZIP contains duplicate members.")
         for member in archive.infolist():
             path = PurePosixPath(member.filename)
             if (not member.is_dir() and len(path.parts) == 1 and not path.is_absolute()
                     and ".." not in path.parts and path.suffix in {".json", ".jsonl", ".tsv", ".txt", ".log"}):
                 (run_dir / path.name).write_bytes(archive.read(member))
+    if not (run_dir / "run_config.json").is_file():
+        raise ValueError("The checkpoint ZIP lacks the evaluator configuration.")
+
+# Prepare the isolated environment through Kaggle's existing pip.
+if STAGE == "full" and "E" in CONDITIONS and PREPARE_BASELINE_E and not (run_dir / "condition_E_predictions.json").is_file():
+    import venv
+    baseline_env = output_root / "nlp_gateway_baseline_env"
+    venv.EnvBuilder(with_pip=False, system_site_packages=True).create(baseline_env)
+    baseline_python = baseline_env / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    probe = subprocess.run([str(baseline_python), "-m", "pip", "--version"], capture_output=True)
+    if probe.returncode:
+        subprocess.run([sys.executable, "-m", "pip", "--python", str(baseline_python), "install", "-q", "pip"], check=True)
 
 from evaluate_system import evaluate_workflow
 result_zip = evaluate_workflow(TRAINING_ZIP, run_dir, stage=STAGE, mode=DRAFT_MODE, api_key=api_key,
