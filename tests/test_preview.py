@@ -1,9 +1,10 @@
 import json
 import unittest
 
-from gateway.contextual import ContextualAnalyzer, parse_mentions
+from gateway.contextual import ContextualAnalyzer, parse_mentions, spans_as_mentions
 from gateway.core import Action, ValidationError
-from gateway.pilot import SAMPLE_TURNS, TicketPreview
+from gateway.drafting import TemplateFixtureBackend
+from gateway.pilot import SAMPLE_TURNS, TicketPreview, find_spans
 
 
 class PreviewTests(unittest.TestCase):
@@ -115,9 +116,56 @@ class PreviewTests(unittest.TestCase):
             return '{"updates":{"order_ref":{"operation":"set","value":"DEMO-2954","evidence":"DEMO-2954"}},"ambiguous":false,"style":null}'
 
         ticket = TicketPreview(ContextualAnalyzer(generates_wrong_slot), len)
-        result = ticket.submit("customer", "The delivery is late.", "en")
+        result = ticket.submit("customer", "Could someone look into my delivery?", "en")
         self.assertEqual(result.decision.action, Action.REVIEW_REQUIRED)
         self.assertFalse(ticket.thread.facts)
+
+    def test_explicit_bilingual_clarification_and_follow_ups_survive_slot_model_ambiguity(self):
+        def model(system, payload, *, extraction):
+            if extraction:
+                text = payload["text"]
+                return json.dumps(spans_as_mentions(text, find_spans(text, ())), ensure_ascii=False)
+            self.fail("Fully recognized clauses should resolve before contextual slot inference")
+
+        for language, turns in SAMPLE_TURNS.items():
+            with self.subTest(language=language):
+                backend = TemplateFixtureBackend()
+                ticket = TicketPreview(ContextualAnalyzer(model), len, backend=backend)
+                first = ticket.submit(*turns[0], language)
+                self.assertEqual(first.decision.action, Action.NEED_INFO)
+                self.assertEqual(first.decision.missing_fields, ("order_ref",))
+                self.assertEqual(backend.invocations, 0)
+                complete, edit, correction = [ticket.submit(*turn, language) for turn in turns[1:]]
+                self.assertEqual([r.decision.action for r in (complete, edit, correction)], [Action.READY] * 3)
+                original = complete.draft_request["order_ref_token"]
+                self.assertEqual(edit.draft_request["order_ref_token"], original)
+                self.assertEqual(edit.draft_request["style"], "short")
+                self.assertIn(original, correction.draft_request["retired_tokens"])
+                self.assertNotEqual(correction.draft_request["order_ref_token"], original)
+                self.assertIsNotNone(correction.restored)
+                self.assertEqual(backend.invocations, 3)
+
+    def test_unrecognized_clause_routes_to_contextual_review(self):
+        def model(system, payload, *, extraction):
+            return '[]' if extraction else '{"updates":{},"ambiguous":true,"style":null}'
+
+        backend = TemplateFixtureBackend()
+        ticket = TicketPreview(ContextualAnalyzer(model), len, backend=backend)
+        result = ticket.submit("customer", "The delivery is late. I am asking about two separate orders.", "en")
+        self.assertEqual(result.decision.action, Action.REVIEW_REQUIRED)
+        self.assertEqual(backend.invocations, 0)
+        self.assertFalse(ticket.thread.history)
+
+    def test_explicit_resolution_cannot_add_a_missing_detector_span(self):
+        def model(system, payload, *, extraction):
+            return '[]' if extraction else '{"updates":{},"ambiguous":true,"style":null}'
+
+        backend = TemplateFixtureBackend()
+        ticket = TicketPreview(ContextualAnalyzer(model, detector=lambda text, known: ()), len, backend=backend)
+        result = ticket.submit("customer", "The delivery is late. The order reference is LAB-3071.", "en")
+        self.assertEqual(result.decision.action, Action.REVIEW_REQUIRED)
+        self.assertEqual(backend.invocations, 0)
+        self.assertNotIn("order_ref", ticket.thread.facts)
 
     def test_model_occurrence_must_resolve_to_exact_source(self):
         text = "قال وليد ثم رد وليد."
