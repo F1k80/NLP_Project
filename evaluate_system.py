@@ -159,11 +159,12 @@ def analyzer_for(model, condition, language, baseline=None, case=None):
     raise ValueError("Unknown condition")
 
 
-def smoke(model, backend, policy_path, mode):
+def smoke(model, backend, policy_path, mode, *, connector_probes=True):
     """Development examples only; no golden test outcomes used for tuning."""
     traces = []
     # Prioritize both end-to-end workflows when the hosted quota is limited.
-    for path in ("adapted_hybrid", "connector_probe_rules"):
+    paths = ("adapted_hybrid", "connector_probe_rules") if connector_probes else ("adapted_hybrid",)
+    for path in paths:
         for language, turns in SAMPLE_TURNS.items():
             ticket = TicketPreview(
                 analyzer_for(model, "C", language) if path == "adapted_hybrid" else
@@ -197,7 +198,7 @@ def smoke(model, backend, policy_path, mode):
             if observations and observations[-1].get("failure_code") in {"AUTH", "RATE_LIMIT", "MISSING_KEY"}:
                 return {"status": "BLOCKED_ENDPOINT", "mode": mode, "traces": traces}
     return {"status": "COMPLETED", "mode": mode, "traces": traces,
-            "note": "Only development examples were used. A separate connector probe used deterministic rule-based analysis."}
+            "note": "Only development examples were used."}
 
 
 def load_traces(folder, cases):
@@ -248,6 +249,8 @@ def evaluate_workflow(training_zip, run_dir, *, stage="smoke", mode="groq", api_
     status = {"status": "STARTED", "stage": stage, "mode": mode, "requested_conditions": list(conditions)}
     write_json(run_dir / "run_status.json", status)
     try:
+        if stage not in {"smoke", "full"}:
+            raise ValueError("Stage must be smoke or full")
         if not conditions or len(set(conditions)) != len(conditions) or any(c not in CONDITIONS for c in conditions):
             raise ValueError("Select distinct declared evaluation conditions")
         if hosted_token_budget <= 0 or (max_cases is not None and max_cases <= 0):
@@ -302,16 +305,18 @@ def evaluate_workflow(training_zip, run_dir, *, stage="smoke", mode="groq", api_
         status["device"] = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU"
         if torch.cuda.is_available():
             torch.cuda.reset_peak_memory_stats(0)
-        if stage == "smoke":
-            development = smoke(model, backend, policy_path, mode)
-            write_json(run_dir / "development_smoke.json", development)
+        development_path = run_dir / "development_smoke.json"
+        development = json.loads(development_path.read_text(encoding="utf-8")) if development_path.exists() else {}
+        if stage == "smoke" or development.get("status") != "COMPLETED":
+            development = smoke(model, backend, policy_path, mode, connector_probes=(stage == "smoke"))
+            write_json(development_path, development)
+        status["development_status"] = development["status"]
+        status["development_threads"] = [{"language": t["language"], "path": t["path"], "thread_pass": t["thread_pass"]}
+                                           for t in development["traces"]]
+        if stage == "smoke" or development["status"] == "BLOCKED_ENDPOINT":
             status["status"] = development["status"]
-            status["development_threads"] = [{"language": t["language"], "path": t["path"], "thread_pass": t["thread_pass"]}
-                                               for t in development["traces"]]
             status["golden_cases_evaluated"] = 0
         else:
-            if stage != "full":
-                raise ValueError("Stage must be smoke or full")
             traces = load_traces(run_dir, cases)
             status["blocked_conditions"] = blocked
             if not (run_dir / "safety_report.json").exists():
