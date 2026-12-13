@@ -39,7 +39,7 @@ The 100-case benchmark (180 messages) was primary-reviewed, with 11 requested co
 
 The December 10 Kaggle preflight completed all seven stages. Its rank-8 NF4 model had 8,716,288 trainable parameters, finite forward loss and 2.426 GiB allocated GPU memory. The earlier live hybrid detector produced four valid and two exact predictions on six development examples, and both live thread walkthroughs entered review on the first message. The earlier preflight was development-only. On 11 December the subsequent real rank-16 QLoRA run succeeded: the NF4 CUDA probe passed, all 243 optimizer steps completed, and the exported adapter contains 17,432,576 finite parameters. The frozen extraction traces were recomputed independently from the archived predictions.
 
-The local engineering suite covers the protected drafting boundary, missing-information handling, multi-turn edits, baseline integration and scoring. The ten safety protocol cases have controlled response fixtures. See `verification/connector_checks.json`. A/B extraction measurements are complete; full-system C/D/E/F replay, hosted-service results and blinded draft utility review remain pending.
+The local engineering suite covers the protected drafting boundary, missing-information handling, multi-turn edits, baseline integration and scoring. See `verification/connector_checks.json`. A/B extraction measurements are complete. The initial full replay completed C, D and F on all 100 cases and 180 turns each. The live local analyzer with controlled responses passed 8 of 10 safety cases.
 
 ## 1. Prepare and train on Kaggle
 
@@ -83,6 +83,8 @@ All four workflows use their own accumulated state and share the same slot inter
 | F | Rules-only detector |
 
 Condition E uses a separate CPU package environment to protect the Qwen dependencies. Unsupported or unavailable recognizers are reported; another detector is never substituted and called E. An explicitly named gold-span oracle (O) is optional diagnostic work only.
+
+The initial frozen replay measured typed-span micro F1 of 60.12% for C, 45.91% for D and 34.03% for F. Each condition sent all 180 turns to review, matching the six gold review actions and producing zero drafts. The benchmark therefore yielded no live draft sample for semantic evaluation. The adapted Arabic development thread completed four turns and restored three live drafts. The remaining condition E stopped when Kaggle's `ensurepip` failed. The updated notebook prepares its isolated environment with the available pip and resumes from the existing checkpoint.
 
 The full runner checkpoints whole cases and pauses on a free-tier budget or account/quota blocker. Resume from the prior ZIP using the **same** code, model revision, adapter, benchmark, and endpoint. Preallocated 100-case totals are not measured results. The comparison report reports actual completed denominators and error counts, typed span metrics, provisional structural thread results, privacy checks and latency. Live semantic draft utility requires two genuine blinded human reviews. Only their agreed/adjudicated flags are imported into the frozen scoring rules. Reviewers fill separate copies of `review_blinded.tsv` using yes/no for usefulness, invented facts and wrong restoration. Keep `review_key.json` separate until review is complete. No human comments or identifiers are required in published aggregate metrics.
 
