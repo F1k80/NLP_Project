@@ -234,6 +234,11 @@ class ContextualAnalyzer:
         return merge_spans(text, rules, model_spans)
 
     def __call__(self, role, text, language, thread):
+        if self.detector is None:
+            rules = validate_spans(text, candidate_spans(text, thread.vault.by_value))
+            explicit = resolve_explicit_turn(role, text, language, thread, rules)
+            if explicit is not None and (role == "employee" or set(explicit[0].updates) == {"order_ref"}):
+                return explicit
         finder = self.detector if self.detector is not None else self.detect
         spans = validate_spans(text, tuple(finder(text, thread.vault.by_value)))
         try:
