@@ -103,41 +103,53 @@ Use `python finalize_reviewed_scores.py --help` for importing the two independen
 
 ## 3. Run the local demonstration (Windows)
 
-From the extracted project directory, use PowerShell. Install the appropriate official PyTorch CPU or CUDA build for the machine, then the remaining dependencies. A fresh Python 3.11 or 3.12 environment is recommended.
+The course recording uses the trained local Qwen3 hybrid extractor and a local policy template for drafting. The app shows the protected ticket and the locally restored reply.
+
+Open PowerShell in the directory containing `app.py`. The example below uses Python 3.13 and the official CPU PyTorch build. Python 3.11 or 3.12 can also be used. For a supported NVIDIA GPU, use the matching official CUDA PyTorch build.
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-# If running on CPU, use the official CPU wheel:
-.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
-.\.venv\Scripts\python.exe -m pip install -r requirements-model.txt -r requirements-ui.txt
-.\.venv\Scripts\python.exe setup_local_demo.py --training-zip "C:\path\to\nlp_gateway_training_...zip"
-.\Start-Local-Demo.ps1
-```
-
-If a local script is not permitted by the machine policy, use the equivalent commands directly in PowerShell:
-
-```powershell
-$env:NLP_GATEWAY_MODEL_DIR = (Resolve-Path ".\models\qwen3-1.7b").Path
-$env:NLP_GATEWAY_ADAPTER_DIR = (Resolve-Path ".\models\adapter").Path
-$env:NLP_GATEWAY_DRAFT_MODE = "groq"
-$env:GROQ_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Groq API key (hidden)" -AsSecureString)).Password
-.\.venv\Scripts\python.exe -m streamlit run app.py
-Remove-Item Env:GROQ_API_KEY
-```
-
-
-The setup downloads the exact pinned public base model (several GB) and verifies the trained adapter and benchmark checksums. The launcher requests the Groq key in a hidden terminal prompt; it never saves that key in the repository. When a local NVIDIA GPU is available, use the matching official CUDA PyTorch build rather than the example CPU wheel.
-
-Open the localhost address printed by Streamlit. Select Arabic or English, then use **Add next example message** to show the missing-order clarification, follow-up completion, shorter draft and corrected reference. The interface displays the local ticket, masked history, actual protected outbound JSON, live protected draft, locally restored reply and call count. The local reply editor never sends text automatically.
-
-For an explicitly labelled offline fallback with the local trained model:
-
-```powershell
+py -3.13 -m venv .venv
+$nlpPython = ".\.venv\Scripts\python.exe"
+& $nlpPython -m pip install --upgrade pip
+& $nlpPython -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+& $nlpPython -m pip install -r requirements-model.txt -r requirements-ui.txt
+& $nlpPython setup_local_demo.py --training-zip "C:\path\to\verified_training_archive.zip"
 .\Start-Local-Demo.ps1 -Offline
 ```
 
-For the lightweight rules-only development preview (no model, no network):
+The setup uses the verified training archive and downloads the pinned base model into `models/qwen3-1.7b`. After setup, the offline launcher reads the base weights and adapter from disk.
+
+If PowerShell blocks the launcher, run Streamlit directly from the same PowerShell window.
+
+```powershell
+$nlpPython = ".\.venv\Scripts\python.exe"
+$env:NLP_GATEWAY_MODEL_DIR = (Resolve-Path ".\models\qwen3-1.7b").Path
+$env:NLP_GATEWAY_ADAPTER_DIR = (Resolve-Path ".\models\adapter").Path
+$env:NLP_GATEWAY_DRAFT_MODE = "offline"
+& $nlpPython -m streamlit run app.py --server.address 127.0.0.1
+```
+
+Open the local address printed by Streamlit. Confirm the **Local Qwen hybrid** caption and the **External call attempts** counter at zero. For a short English walkthrough, submit `The delivery is late.` as a customer. Supply `The order reference is DEMO-6087.` in the same ticket when the clarification appears. The protected view shows the order placeholder. The restored view shows the order reference in the local reply.
+
+For an Arabic walkthrough, start a new ticket with Arabic selected. Submit `التوصيل تأخر.` and then `رقم الطلب DEMO-٨١٧٥.` as two customer messages. The restored reply retains the reference with its original Arabic-Indic digits. The detector marked the ordinary delay sentence as an address in the observed rehearsal.
+
+The Windows CPU rehearsal measured 37.54 s for that opening request and 0.04 s for each English and Arabic reference follow-up. The app made zero external calls in the offline rehearsals. Processing time varies with the machine and the message.
+
+### Optional hosted drafting for development
+
+Run `.\Start-Local-Demo.ps1` to enable the optional Groq connector. The launcher prompts for the key in PowerShell. To launch directly, set the same local model paths as above, select `groq` as the draft mode, and enter the key in a hidden prompt.
+
+```powershell
+$env:NLP_GATEWAY_DRAFT_MODE = "groq"
+$env:GROQ_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "Groq API key (hidden)" -AsSecureString)).Password
+try {
+    & $nlpPython -m streamlit run app.py --server.address 127.0.0.1
+} finally {
+    Remove-Item Env:GROQ_API_KEY -ErrorAction SilentlyContinue
+}
+```
+
+### Rules-only development preview
 
 ```powershell
 python preview.py --language en
@@ -156,11 +168,11 @@ The successful optimizer run is now verified. The helper verifies the archive an
 python publish_adapter.py --training-zip "C:\path\to\nlp_gateway_training_...zip"
 ```
 
-The public package contains the adapter, tokenizer configuration and measured evidence, not private review records or raw training samples. Publish that verified package to the team leader's Hugging Face model repository using an authorized write token. The optional `--publish --repo-id USER/MODEL` action is explicit and uses `HF_TOKEN` from the local environment.
+The published package contains the adapter, tokenizer configuration and measured evidence. The adapter SHA-256 is `761dc90072c76aba7068e35851f3fc6126a041fa19b57530208dd4c4ec7b0492`. The helper's optional `--publish --repo-id USER/MODEL` option uses `HF_TOKEN` from the local environment.
 
 ## References and constraints
 
 - [Qwen3-1.7B](https://huggingface.co/Qwen/Qwen3-1.7B), [PEFT quantization](https://huggingface.co/docs/peft/developer_guides/quantization).
 - [Groq supported models](https://console.groq.com/docs/models), [rate limits](https://console.groq.com/docs/rate-limits), [structured responses](https://console.groq.com/docs/structured-outputs), [data controls](https://console.groq.com/docs/your-data).
 - [Presidio analyzer](https://microsoft.github.io/presidio/analyzer/), [CAMeL NER](https://camel-tools.readthedocs.io/en/stable/api/ner.html).
-- The marked submission report and recorded local demo are separate deliverables. Complete them after the measured evaluation and the instructor's submission rubric are available.
+- The final course submission provides the report PDF and recorded local demo alongside the GitHub and Hugging Face links.
