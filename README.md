@@ -133,7 +133,7 @@ Open the local address printed by Streamlit. Confirm the **Local Qwen hybrid** c
 
 For an Arabic walkthrough, start a new ticket with Arabic selected. Submit `التوصيل تأخر.` and then `رقم الطلب DEMO-٨١٧٥.` as two customer messages. The restored reply retains the reference with its original Arabic-Indic digits. The detector marked the ordinary delay sentence as an address in the observed rehearsal.
 
-The Windows CPU rehearsal measured 37.54 s for that opening request and 0.04 s for each English and Arabic reference follow-up. The app made zero external calls in the offline rehearsals. Processing time varies with the machine and the message.
+The Windows CPU rehearsal measured 37.54 s for the short English opening request. The English and Arabic order-reference follow-ups each took 0.04 s. The app made zero external calls in the offline rehearsals. Processing time varies with the machine and the message.
 
 ### Optional hosted drafting for development
 
